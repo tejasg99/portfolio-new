@@ -4,7 +4,6 @@ import { useRef, useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { PERSONAL_INFO } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
-import { useMousePosition } from "@/hooks/use-mouse-position";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { MagneticWrapper } from "@/components/motion/magnetic-wrapper";
 import { Sparkles } from "lucide-react";
@@ -12,7 +11,6 @@ import { Sparkles } from "lucide-react";
 export function Hero() {
     const containerRef = useRef<HTMLDivElement>(null);
     const sectionRef = useRef<HTMLElement>(null);
-    const mousePosition = useMousePosition(containerRef);
     const reducedMotion = useReducedMotion();
 
     const [isTouchDevice, setIsTouchDevice] = useState(false);
@@ -38,8 +36,6 @@ export function Hero() {
     const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
     const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.95]);
     const y = useTransform(scrollYProgress, [0, 0.5], [0, 100]);
-
-    const shouldAnimateMouse = !reducedMotion && !isTouchDevice;
 
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -189,22 +185,15 @@ export function Hero() {
 
                     {/* Name */}
                     <motion.div variants={titleVariants} className="space-y-2">
-                        <h1 className="text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
+                        <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
                             <motion.span
-                                className="text-gradient inline-block"
+                                className="text-blue-50"
                                 whileHover={
                                     !reducedMotion ? { scale: 1.02 } : {}
                                 }
                             >
-                                {PERSONAL_INFO.name.split(" ")[0]}
+                                {PERSONAL_INFO.name}
                             </motion.span>
-                            <span className="text-foreground">
-                                {" "}
-                                {PERSONAL_INFO.name
-                                    .split(" ")
-                                    .slice(1)
-                                    .join(" ")}
-                            </span>
                         </h1>
                     </motion.div>
 
