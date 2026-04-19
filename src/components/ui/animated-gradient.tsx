@@ -21,7 +21,7 @@ export function AnimatedGradient({
         <div
             className={cn(
                 "pointer-events-none absolute rounded-full blur-3xl",
-                "bg-[conic-gradient(from_0deg,var(--color-primary),var(--color-purple),var(--color-primary-light),var(--color-primary))]",
+                "bg-[conic-gradient(from_0deg,var(--color-foreground-tertiary),var(--color-foreground-secondary),var(--color-foreground-tertiary),var(--color-foreground-secondary))]",
                 "animate-[spin_30s_linear_infinite]",
                 variants[variant],
                 className

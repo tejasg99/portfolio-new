@@ -8,37 +8,37 @@ import { cn } from "@/lib/utils";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-background)] disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+  "inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-foreground)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-background)] disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
   {
     variants: {
       variant: {
-        // Primary - Gradient blue-purple pill button
+        // Primary - Solid monochrome pill button
         default:
-          "bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white rounded-full shadow-[0_0_20px_-5px_rgba(110,123,255,0.5)] hover:shadow-[0_0_30px_-5px_rgba(110,123,255,0.7)] hover:brightness-110",
+          "bg-[var(--color-primary)] text-[var(--color-primary-foreground)] rounded-full shadow-[0_0_20px_-5px_var(--glow-accent)] hover:shadow-[0_0_30px_-5px_var(--glow-accent-strong)] hover:opacity-90",
 
         // Primary with stronger glow
         primary:
-          "bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-light)] text-white rounded-full shadow-[0_0_25px_-5px_rgba(110,123,255,0.6)] hover:shadow-[0_0_40px_-5px_rgba(110,123,255,0.8)] hover:brightness-110",
+          "bg-[var(--color-primary)] text-[var(--color-primary-foreground)] rounded-full shadow-[0_0_25px_-5px_var(--glow-accent)] hover:shadow-[0_0_40px_-5px_var(--glow-accent-strong)] hover:opacity-90",
 
-        // Secondary - Dark translucent with green accent border
+        // Secondary - Translucent with subtle border
         secondary:
-          "bg-[var(--color-background-secondary)]/80 text-[var(--color-foreground)] rounded-full border border-[var(--color-accent)]/30 hover:border-[var(--color-accent)]/60 hover:shadow-[0_0_20px_-5px_rgba(163,255,18,0.3)] hover:bg-[var(--color-background-secondary)]",
+          "bg-[var(--color-background-secondary)]/80 text-[var(--color-foreground)] rounded-full border border-[var(--color-border)] hover:border-[var(--color-foreground)]/30 hover:shadow-[0_0_20px_-5px_var(--glow-accent)] hover:bg-[var(--color-background-secondary)]",
 
         // Outline - Subtle border
         outline:
-          "bg-transparent text-[var(--color-foreground)] rounded-full border border-[var(--color-border)] hover:border-[var(--color-primary)]/50 hover:bg-[var(--color-primary)]/5",
+          "bg-transparent text-[var(--color-foreground)] rounded-full border border-[var(--color-border)] hover:border-[var(--color-foreground)]/50 hover:bg-[var(--color-foreground)]/5",
 
         // Ghost - No background
         ghost:
           "text-[var(--color-foreground-muted)] rounded-xl hover:text-[var(--color-foreground)] hover:bg-[var(--color-muted)]/50",
 
-        // Accent - Neon green
+        // Accent - Solid monochrome (same as primary, kept for API compatibility)
         accent:
-          "bg-[var(--color-accent)] text-[var(--color-background)] rounded-full font-semibold shadow-[0_0_25px_-5px_rgba(163,255,18,0.5)] hover:shadow-[0_0_35px_-5px_rgba(163,255,18,0.7)] hover:brightness-110",
+          "bg-[var(--color-primary)] text-[var(--color-primary-foreground)] rounded-full font-semibold shadow-[0_0_25px_-5px_var(--glow-accent)] hover:shadow-[0_0_35px_-5px_var(--glow-accent-strong)] hover:opacity-90",
 
         // Glass - Glassmorphism style
         glass:
-          "glass text-[var(--color-foreground)] rounded-full hover:bg-[var(--color-card)]/90 hover:border-[var(--color-primary)]/30",
+          "glass text-[var(--color-foreground)] rounded-full hover:bg-[var(--color-card)]/90 hover:border-[var(--color-foreground)]/20",
       },
       size: {
         default: "h-11 px-6 py-2",

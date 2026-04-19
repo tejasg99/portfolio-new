@@ -10,7 +10,7 @@ export function Divider({ className, variant = "default" }: DividerProps) {
         default: "bg-[var(--color-border)]",
         gradient:
             "bg-gradient-to-r from-transparent via-[var(--color-border)] to-transparent",
-        glow: "bg-gradient-to-r from-transparent via-[var(--color-amber-glow)]/50 to-transparent",
+        glow: "bg-gradient-to-r from-transparent via-[var(--color-foreground)]/30 to-transparent",
     };
 
     return (

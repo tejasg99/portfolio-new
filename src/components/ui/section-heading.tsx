@@ -25,18 +25,18 @@ export function SectionHeading({
                 className
             )}
         >
-            {/* Label with accent color */}
+            {/* Label with neutral foreground color */}
             <div
                 className={cn(
                     "inline-flex items-center gap-3",
                     align === "center" && "justify-center"
                 )}
             >
-                <span className="h-px w-8 bg-linear-to-r from-transparent to-accent" />
-                <span className="text-sm font-medium uppercase tracking-widest text-accent">
+                <span className="h-px w-8 bg-linear-to-r from-transparent to-foreground/50" />
+                <span className="text-sm font-medium uppercase tracking-widest text-foreground-muted">
                     {label}
                 </span>
-                <span className="h-px w-8 bg-linear-to-l from-transparent to-accent" />
+                <span className="h-px w-8 bg-linear-to-l from-transparent to-foreground/50" />
             </div>
 
             {/* Title with gradient */}

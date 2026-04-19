@@ -18,7 +18,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
       default:
         "rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card)] relative overflow-hidden",
       glass: "rounded-2xl glass relative overflow-hidden",
-      glow: "rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card)] relative overflow-hidden hover:border-[var(--color-primary)]/30 hover:shadow-[0_0_40px_-10px_rgba(110,123,255,0.3)]",
+      glow: "rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card)] relative overflow-hidden hover:border-[var(--color-foreground)]/20 hover:shadow-[0_0_40px_-10px_var(--glow-accent)]",
       "gradient-border": "rounded-2xl gradient-border relative overflow-hidden",
       spotlight:
         "rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card)] relative overflow-hidden corner-glow card-reflection",

@@ -34,11 +34,12 @@ export function GlowEffect({ className, color = "primary" }: GlowEffectProps) {
         };
     }, []);
 
+    // All variants are monochrome now — using foreground with varying opacity
     const colors = {
-        primary: "from-[var(--color-primary)]/25 to-transparent",
-        accent: "from-[var(--color-accent)]/20 to-transparent",
-        purple: "from-[var(--color-purple)]/25 to-transparent",
-        mixed: "from-[var(--color-primary)]/20 via-[var(--color-purple)]/15 to-transparent",
+        primary: "from-[var(--color-foreground)]/15 to-transparent",
+        accent: "from-[var(--color-foreground)]/12 to-transparent",
+        purple: "from-[var(--color-foreground)]/15 to-transparent",
+        mixed: "from-[var(--color-foreground)]/12 via-[var(--color-foreground)]/8 to-transparent",
     };
 
     return (

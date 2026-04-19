@@ -103,7 +103,7 @@ function ProjectCard({ project, index, reducedMotion }: ProjectCardProps) {
 
                 {/* Card reflection */}
                 <motion.div
-                    className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-linear-to-b from-primary/5 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-linear-to-b from-foreground/5 to-transparent"
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
@@ -126,14 +126,14 @@ function ProjectCard({ project, index, reducedMotion }: ProjectCardProps) {
                         ) : (
                             <>
                                 <motion.div
-                                    className="absolute inset-0 bg-linear-to-br from-primary/10 via-purple/10 to-primary-dark/10"
+                                    className="absolute inset-0 bg-linear-to-br from-foreground/5 via-foreground/3 to-foreground/5"
                                     animate={
                                         !reducedMotion
                                             ? {
                                                 background: [
-                                                    "linear-gradient(135deg, rgba(110,123,255,0.1) 0%, rgba(90,62,255,0.1) 50%, rgba(63,77,158,0.1) 100%)",
-                                                    "linear-gradient(135deg, rgba(90,62,255,0.1) 0%, rgba(63,77,158,0.1) 50%, rgba(110,123,255,0.1) 100%)",
-                                                    "linear-gradient(135deg, rgba(110,123,255,0.1) 0%, rgba(90,62,255,0.1) 50%, rgba(63,77,158,0.1) 100%)",
+                                                    "linear-gradient(135deg, rgba(128,128,128,0.08) 0%, rgba(128,128,128,0.04) 50%, rgba(128,128,128,0.08) 100%)",
+                                                    "linear-gradient(135deg, rgba(128,128,128,0.04) 0%, rgba(128,128,128,0.08) 50%, rgba(128,128,128,0.04) 100%)",
+                                                    "linear-gradient(135deg, rgba(128,128,128,0.08) 0%, rgba(128,128,128,0.04) 50%, rgba(128,128,128,0.08) 100%)",
                                                 ],
                                             }
                                             : {}
@@ -141,14 +141,14 @@ function ProjectCard({ project, index, reducedMotion }: ProjectCardProps) {
                                     transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
                                 />
                                 {/* Grid pattern */}
-                                <div className="absolute inset-0 bg-[linear-gradient(rgba(110,123,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(110,123,255,0.05)_1px,transparent_1px)] bg-size-[20px_20px]" />
+                                <div className="absolute inset-0 bg-[linear-gradient(rgba(128,128,128,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(128,128,128,0.05)_1px,transparent_1px)] bg-size-[20px_20px]" />
                             </>
 
                         )}
 
                         {/* Project number */}
                         <motion.div
-                            className="absolute bottom-4 right-4 text-6xl font-bold text-primary/10"
+                            className="absolute bottom-4 right-4 text-6xl font-bold text-foreground/10"
                             initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
                             whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
                             viewport={{ once: true }}
@@ -204,11 +204,11 @@ function ProjectCard({ project, index, reducedMotion }: ProjectCardProps) {
                     >
                         {/* Project indicator */}
                         <motion.div variants={itemVariants} className="flex items-center gap-3">
-                            <span className="text-sm font-medium text-accent">
+                            <span className="text-sm font-medium text-foreground-muted">
                                 Project 0{project.id}
                             </span>
                             <motion.span
-                                className="h-px flex-1 bg-linear-to-r from-accent/50 to-transparent"
+                                className="h-px flex-1 bg-linear-to-r from-foreground/30 to-transparent"
                                 initial={{ scaleX: 0, originX: 0 }}
                                 whileInView={{ scaleX: 1 }}
                                 viewport={{ once: true }}
@@ -284,7 +284,7 @@ function ProjectCard({ project, index, reducedMotion }: ProjectCardProps) {
 
                 {/* Bottom gradient line */}
                 <motion.div
-                    className="absolute bottom-0 left-0 h-px w-full bg-linear-to-r from-transparent via-primary/50 to-transparent"
+                    className="absolute bottom-0 left-0 h-px w-full bg-linear-to-r from-transparent via-foreground/30 to-transparent"
                     initial={{ scaleX: 0 }}
                     whileHover={{ scaleX: 1 }}
                     transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
@@ -292,13 +292,13 @@ function ProjectCard({ project, index, reducedMotion }: ProjectCardProps) {
 
                 {/* Corner decorations on hover */}
                 <motion.div
-                    className="pointer-events-none absolute -left-1 -top-1 h-8 w-8 border-l-2 border-t-2 border-primary/50 rounded-tl-lg"
+                    className="pointer-events-none absolute -left-1 -top-1 h-8 w-8 border-l-2 border-t-2 border-foreground/30 rounded-tl-lg"
                     initial={{ opacity: 0, scale: 0.5 }}
                     whileHover={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.3 }}
                 />
                 <motion.div
-                    className="pointer-events-none absolute -bottom-1 -right-1 h-8 w-8 border-b-2 border-r-2 border-primary/50 rounded-br-lg"
+                    className="pointer-events-none absolute -bottom-1 -right-1 h-8 w-8 border-b-2 border-r-2 border-foreground/30 rounded-br-lg"
                     initial={{ opacity: 0, scale: 0.5 }}
                     whileHover={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.3 }}

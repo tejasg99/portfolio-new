@@ -41,19 +41,16 @@ export function Contact() {
             href: PERSONAL_INFO.github,
             icon: Github,
             label: "GitHub",
-            color: "primary",
         },
         {
             href: PERSONAL_INFO.linkedin,
             icon: Linkedin,
             label: "LinkedIn",
-            color: "primary",
         },
         {
             href: `mailto:${PERSONAL_INFO.email}`,
             icon: Mail,
             label: "Email",
-            color: "accent",
         },
     ];
 
@@ -63,7 +60,7 @@ export function Contact() {
             {!reducedMotion && (
                 <>
                     <motion.div
-                        className="pointer-events-none absolute left-[20%] top-[20%] h-1 w-1 rounded-full bg-primary"
+                        className="pointer-events-none absolute left-[20%] top-[20%] h-1 w-1 rounded-full bg-foreground/20"
                         animate={{
                             y: [0, -30, 0],
                             opacity: [0.3, 0.8, 0.3],
@@ -72,7 +69,7 @@ export function Contact() {
                         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                     />
                     <motion.div
-                        className="pointer-events-none absolute right-[25%] top-[30%] h-1.5 w-1.5 rounded-full bg-accent"
+                        className="pointer-events-none absolute right-[25%] top-[30%] h-1.5 w-1.5 rounded-full bg-foreground/15"
                         animate={{
                             y: [0, 20, 0],
                             opacity: [0.2, 0.6, 0.2],
@@ -86,7 +83,7 @@ export function Contact() {
                         }}
                     />
                     <motion.div
-                        className="pointer-events-none absolute left-[30%] bottom-[40%] h-0.5 w-0.5 rounded-full bg-purple"
+                        className="pointer-events-none absolute left-[30%] bottom-[40%] h-0.5 w-0.5 rounded-full bg-foreground/10"
                         animate={{
                             y: [0, -15, 0],
                             opacity: [0.4, 0.9, 0.4],
@@ -102,7 +99,7 @@ export function Contact() {
             )}
 
             {/* Grid pattern */}
-            <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(110,123,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(110,123,255,0.02)_1px,transparent_1px)] bg-size-[60px_60px] mask-[radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
+            <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(128,128,128,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(128,128,128,0.02)_1px,transparent_1px)] bg-size-[60px_60px] mask-[radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
 
             <div className="relative z-10 flex flex-col items-center text-center">
                 <motion.div
@@ -115,17 +112,17 @@ export function Contact() {
                     {/* Label */}
                     <motion.div variants={itemVariants} className="inline-flex items-center gap-3">
                         <motion.span
-                            className="h-px w-8 bg-linear-to-r from-transparent to-accent"
+                            className="h-px w-8 bg-linear-to-r from-transparent to-foreground/50"
                             initial={{ scaleX: 0, originX: 0 }}
                             whileInView={{ scaleX: 1 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.3, duration: 0.6 }}
                         />
-                        <span className="text-sm font-medium uppercase tracking-widest text-accent">
+                        <span className="text-sm font-medium uppercase tracking-widest text-foreground-muted">
                             Get in Touch
                         </span>
                         <motion.span
-                            className="h-px w-8 bg-linear-to-l from-transparent to-accent"
+                            className="h-px w-8 bg-linear-to-l from-transparent to-foreground/50"
                             initial={{ scaleX: 0, originX: 1 }}
                             whileInView={{ scaleX: 1 }}
                             viewport={{ once: true }}
@@ -217,7 +214,7 @@ export function Contact() {
                         </p>
                         <motion.a
                             href={`mailto:${PERSONAL_INFO.email}`}
-                            className="mt-2 inline-block text-lg font-medium text-foreground underline decoration-primary/50 underline-offset-4 transition-all duration-300 hover:decoration-primary"
+                            className="mt-2 inline-block text-lg font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-all duration-300 hover:decoration-foreground"
                             whileHover={!reducedMotion ? { scale: 1.02 } : {}}
                             transition={{ type: "spring", stiffness: 400, damping: 25 }}
                         >
@@ -256,10 +253,7 @@ export function Contact() {
                                 <MagneticWrapper key={link.label} strength={0.3}>
                                     <motion.a
                                         href={link.href}
-                                        className={`group flex h-10 w-10 items-center justify-center rounded-full border border-(--color-border) bg-card transition-all duration-300 ${link.color === "accent"
-                                            ? "hover:border-accent/50 hover:bg-accent/10 hover:shadow-[0_0_20px_-5px_rgba(163,255,18,0.4)]"
-                                            : "hover:border-primary/50 hover:bg-primary/10 hover:shadow-[0_0_20px_-5px_rgba(110,123,255,0.4)]"
-                                            }`}
+                                        className="group flex h-10 w-10 items-center justify-center rounded-full border border-(--color-border) bg-card transition-all duration-300 hover:border-foreground/30 hover:bg-foreground/5 hover:shadow-[0_0_20px_-5px_var(--glow-accent)]"
                                         target={link.href.startsWith("mailto") ? undefined : "_blank"}
                                         rel={link.href.startsWith("mailto") ? undefined : "noopener noreferrer"}
                                         aria-label={link.label}
@@ -270,10 +264,7 @@ export function Contact() {
                                         whileHover={!reducedMotion ? { y: -3 } : {}}
                                     >
                                         <link.icon
-                                            className={`h-4 w-4 text-foreground-secondary transition-colors ${link.color === "accent"
-                                                ? "group-hover:text-accent"
-                                                : "group-hover:text-primary-light"
-                                                }`}
+                                            className="h-4 w-4 text-foreground-secondary transition-colors group-hover:text-foreground"
                                         />
                                     </motion.a>
                                 </MagneticWrapper>
@@ -294,7 +285,7 @@ export function Contact() {
                         >
                             Back to top
                             <motion.span
-                                className="flex h-8 w-8 items-center justify-center rounded-full border border-(--color-border) bg-card transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-[0_0_15px_-5px_rgba(110,123,255,0.4)]"
+                                className="flex h-8 w-8 items-center justify-center rounded-full border border-(--color-border) bg-card transition-all duration-300 group-hover:border-foreground/30 group-hover:shadow-[0_0_15px_-5px_var(--glow-accent)]"
                                 whileHover={!reducedMotion ? { y: -3 } : {}}
                             >
                                 <ArrowUpRight className="h-3 w-3 -rotate-45" />

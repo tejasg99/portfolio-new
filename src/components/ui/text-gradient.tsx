@@ -12,11 +12,12 @@ export function TextGradient({
     className,
     variant = "warm",
 }: TextGradientProps) {
+    // All variants use neutral monochrome gradients now
     const variants = {
-        warm: "from-[var(--color-amber-glow)] via-[var(--color-rose-glow)] to-[var(--color-purple-glow)]",
-        amber: "from-[var(--color-amber-glow)] to-[var(--color-rose-glow)]",
-        rose: "from-[var(--color-rose-glow)] to-[var(--color-purple-glow)]",
-        purple: "from-[var(--color-purple-glow)] to-[var(--color-amber-glow)]",
+        warm: "from-[var(--color-foreground)] via-[var(--color-foreground-muted)] to-[var(--color-foreground-secondary)]",
+        amber: "from-[var(--color-foreground)] to-[var(--color-foreground-muted)]",
+        rose: "from-[var(--color-foreground-muted)] to-[var(--color-foreground-secondary)]",
+        purple: "from-[var(--color-foreground-secondary)] to-[var(--color-foreground)]",
     };
 
     return (

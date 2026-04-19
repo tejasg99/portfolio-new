@@ -1,61 +1,115 @@
 @import "tailwindcss";
 
-@theme {
-  /* ========== PRIMARY BACKGROUNDS ========== */
-  --color-background: #05070F;
-  --color-background-secondary: #0A0F1F;
-  --color-background-tertiary: #0C1226;
+/* ========== LIGHT THEME (Default) ========== */
+:root {
+  --color-background: #FAFAFA;
+  --color-background-secondary: #F5F5F5;
+  --color-background-tertiary: #EFEFEF;
 
-  /* ========== FOREGROUND / TEXT ========== */
-  --color-foreground: #FFFFFF;
-  --color-foreground-muted: #B8C0E0;
-  --color-foreground-secondary: #9BA3C7;
-  --color-foreground-tertiary: #6B7194;
+  --color-foreground: #171717;
+  --color-foreground-muted: #525252;
+  --color-foreground-secondary: #737373;
+  --color-foreground-tertiary: #A3A3A3;
 
-  /* ========== CARD & SURFACE ========== */
-  --color-card: #0D1424;
-  --color-card-hover: #111827;
+  --color-card: #FFFFFF;
+  --color-card-hover: #F5F5F5;
+  --color-card-border: rgba(0, 0, 0, 0.08);
+  --color-card-border-hover: rgba(0, 0, 0, 0.12);
+
+  --color-border: #E5E5E5;
+  --color-border-subtle: rgba(0, 0, 0, 0.05);
+
+  --color-primary: #0A0A0A;
+  --color-primary-foreground: #FAFAFA;
+
+  --color-muted: #E5E5E5;
+  --color-muted-darker: #D4D4D4;
+
+  --glow-accent: rgba(0, 0, 0, 0.15);
+  --glow-accent-strong: rgba(0, 0, 0, 0.25);
+
+  --color-spotlight-1: rgba(0, 0, 0, 0.06);
+  --color-spotlight-2: rgba(0, 0, 0, 0.04);
+  --color-spotlight-3: rgba(0, 0, 0, 0.02);
+
+  --gradient-text: linear-gradient(135deg, #171717 0%, #525252 100%);
+  --gradient-text-reverse: linear-gradient(135deg, #525252 0%, #171717 100%);
+  --gradient-card: linear-gradient(180deg, rgba(0, 0, 0, 0.03) 0%, transparent 50%);
+  --gradient-spotlight: radial-gradient(ellipse 50% 80% at 50% -20%, var(--color-spotlight-1) 0%, var(--color-spotlight-2) 40%, var(--color-spotlight-3) 70%, transparent 100%);
+
+  --shadow-glow: 0 0 40px -10px var(--glow-accent);
+  --shadow-glow-strong: 0 0 40px -10px var(--glow-accent-strong);
+  --shadow-card: 0 4px 24px -1px rgba(0, 0, 0, 0.08);
+  --shadow-card-hover: 0 8px 40px -1px rgba(0, 0, 0, 0.12);
+}
+
+/* ========== DARK THEME ========== */
+.dark {
+  --color-background: #0A0A0A;
+  --color-background-secondary: #111111;
+  --color-background-tertiary: #171717;
+
+  --color-foreground: #EDEDED;
+  --color-foreground-muted: #A3A3A3;
+  --color-foreground-secondary: #737373;
+  --color-foreground-tertiary: #525252;
+
+  --color-card: #171717;
+  --color-card-hover: #1F1F1F;
   --color-card-border: rgba(255, 255, 255, 0.08);
   --color-card-border-hover: rgba(255, 255, 255, 0.12);
 
-  /* ========== BORDERS ========== */
-  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border: #262626;
   --color-border-subtle: rgba(255, 255, 255, 0.05);
-  --color-border-accent: rgba(124, 136, 255, 0.3);
 
-  /* ========== PRIMARY ACCENT - Neon Green ========== */
-  --color-accent: #A3FF12;
-  --color-accent-muted: rgba(163, 255, 18, 0.15);
-  --color-accent-glow: rgba(163, 255, 18, 0.4);
+  --color-primary: #EDEDED;
+  --color-primary-foreground: #0A0A0A;
 
-  /* ========== UI ACCENT - Electric Blue-Purple ========== */
-  --color-primary: #6E7BFF;
-  --color-primary-light: #7C88FF;
-  --color-primary-medium: #4E5FD1;
-  --color-primary-dark: #3F4D9E;
-  --color-primary-muted: rgba(110, 123, 255, 0.15);
-  --color-primary-glow: rgba(110, 123, 255, 0.4);
+  --color-muted: #262626;
+  --color-muted-darker: #1A1A1A;
 
-  /* ========== PURPLE HINTS ========== */
-  --color-purple: #5A3EFF;
-  --color-purple-muted: rgba(90, 62, 255, 0.2);
+  --glow-accent: rgba(255, 255, 255, 0.1);
+  --glow-accent-strong: rgba(255, 255, 255, 0.2);
 
-  /* ========== SPOTLIGHT / GLOW COLORS ========== */
-  --color-spotlight-1: rgba(110, 123, 255, 0.35);
-  --color-spotlight-2: rgba(78, 95, 209, 0.25);
-  --color-spotlight-3: rgba(63, 77, 158, 0.15);
+  --color-spotlight-1: rgba(255, 255, 255, 0.06);
+  --color-spotlight-2: rgba(255, 255, 255, 0.04);
+  --color-spotlight-3: rgba(255, 255, 255, 0.02);
 
-  /* ========== DARK ARC / MUTED ELEMENTS ========== */
-  --color-dark-arc: #1B2242;
-  --color-muted: #1B2242;
-  --color-muted-darker: #141B33;
-
-  /* ========== GRADIENTS ========== */
-  --gradient-primary: linear-gradient(135deg, #6E7BFF 0%, #7C88FF 100%);
-  --gradient-text: linear-gradient(135deg, #8A96FF 0%, #FFFFFF 100%);
-  --gradient-text-reverse: linear-gradient(135deg, #FFFFFF 0%, #8A96FF 100%);
-  --gradient-card: linear-gradient(180deg, rgba(110, 123, 255, 0.05) 0%, transparent 50%);
+  --gradient-text: linear-gradient(135deg, #EDEDED 0%, #737373 100%);
+  --gradient-text-reverse: linear-gradient(135deg, #737373 0%, #EDEDED 100%);
+  --gradient-card: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 50%);
   --gradient-spotlight: radial-gradient(ellipse 50% 80% at 50% -20%, var(--color-spotlight-1) 0%, var(--color-spotlight-2) 40%, var(--color-spotlight-3) 70%, transparent 100%);
+
+  --shadow-glow: 0 0 40px -10px var(--glow-accent);
+  --shadow-glow-strong: 0 0 40px -10px var(--glow-accent-strong);
+  --shadow-card: 0 4px 24px -1px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 8px 40px -1px rgba(0, 0, 0, 0.4);
+}
+
+/* ========== TAILWIND v4 THEME TOKENS ========== */
+@theme {
+  --color-background: var(--color-background);
+  --color-background-secondary: var(--color-background-secondary);
+  --color-background-tertiary: var(--color-background-tertiary);
+
+  --color-foreground: var(--color-foreground);
+  --color-foreground-muted: var(--color-foreground-muted);
+  --color-foreground-secondary: var(--color-foreground-secondary);
+  --color-foreground-tertiary: var(--color-foreground-tertiary);
+
+  --color-card: var(--color-card);
+  --color-card-hover: var(--color-card-hover);
+  --color-card-border: var(--color-card-border);
+  --color-card-border-hover: var(--color-card-border-hover);
+
+  --color-border: var(--color-border);
+  --color-border-subtle: var(--color-border-subtle);
+
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-primary-foreground);
+
+  --color-muted: var(--color-muted);
+  --color-muted-darker: var(--color-muted-darker);
 
   /* ========== TYPOGRAPHY ========== */
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
@@ -85,10 +139,10 @@
   --radius-full: 9999px;
 
   /* ========== SHADOWS ========== */
-  --shadow-glow-primary: 0 0 40px -10px rgba(110, 123, 255, 0.5);
-  --shadow-glow-accent: 0 0 40px -10px rgba(163, 255, 18, 0.5);
-  --shadow-card: 0 4px 24px -1px rgba(0, 0, 0, 0.3);
-  --shadow-card-hover: 0 8px 40px -1px rgba(0, 0, 0, 0.4);
+  --shadow-glow: var(--shadow-glow);
+  --shadow-glow-strong: var(--shadow-glow-strong);
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
 }
 
 /* ========== BASE STYLES ========== */
@@ -133,7 +187,7 @@ body::before {
 
 /* ========== SELECTION ========== */
 ::selection {
-  background-color: rgba(110, 123, 255, 0.3);
+  background-color: var(--glow-accent);
   color: var(--color-foreground);
 }
 
@@ -147,12 +201,12 @@ body::before {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-dark-arc);
+  background: var(--color-muted);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-foreground-tertiary);
 }
 
 /* ========== UTILITY CLASSES ========== */
@@ -174,14 +228,14 @@ body::before {
 
 /* Glass Effect */
 .glass {
-  background: rgba(13, 20, 36, 0.8);
+  background: color-mix(in srgb, var(--color-card) 80%, transparent);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--color-card-border);
 }
 
 .glass-strong {
-  background: rgba(13, 20, 36, 0.95);
+  background: color-mix(in srgb, var(--color-card) 95%, transparent);
   backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
   border: 1px solid var(--color-card-border);
@@ -198,10 +252,10 @@ body::before {
   --gradient-angle: 0deg;
   background: linear-gradient(var(--color-card), var(--color-card)) padding-box,
     conic-gradient(from var(--gradient-angle),
-      var(--color-primary),
-      var(--color-purple),
-      var(--color-primary-light),
-      var(--color-primary)) border-box;
+      var(--color-foreground-tertiary),
+      var(--color-foreground-secondary),
+      var(--color-foreground-tertiary),
+      var(--color-foreground-secondary)) border-box;
   border: 1px solid transparent;
   animation: gradient-rotate 8s linear infinite;
 }
@@ -214,20 +268,20 @@ body::before {
 
 /* Glow Effects */
 .glow-primary {
-  box-shadow: var(--shadow-glow-primary);
+  box-shadow: var(--shadow-glow);
 }
 
 .glow-accent {
-  box-shadow: var(--shadow-glow-accent);
+  box-shadow: var(--shadow-glow-strong);
 }
 
 /* Text Glow */
 .text-glow-primary {
-  text-shadow: 0 0 30px rgba(110, 123, 255, 0.5);
+  text-shadow: 0 0 30px var(--glow-accent);
 }
 
 .text-glow-accent {
-  text-shadow: 0 0 30px rgba(163, 255, 18, 0.5);
+  text-shadow: 0 0 30px var(--glow-accent-strong);
 }
 
 /* Corner Glow Accent */
@@ -238,12 +292,12 @@ body::before {
   right: 0;
   width: 100px;
   height: 100px;
-  background: radial-gradient(circle at top right, var(--color-primary-muted) 0%, transparent 70%);
+  background: radial-gradient(circle at top right, var(--glow-accent) 0%, transparent 70%);
   pointer-events: none;
   border-radius: inherit;
 }
 
-/* Card Blue Reflection */
+/* Card Reflection */
 .card-reflection::after {
   content: "";
   position: absolute;
@@ -251,7 +305,7 @@ body::before {
   left: 0;
   right: 0;
   height: 50%;
-  background: linear-gradient(180deg, rgba(110, 123, 255, 0.05) 0%, transparent 100%);
+  background: linear-gradient(180deg, var(--glow-accent) 0%, transparent 100%);
   pointer-events: none;
   border-radius: inherit;
 }
@@ -324,7 +378,7 @@ body::before {
 .shimmer {
   background: linear-gradient(90deg,
       transparent 0%,
-      rgba(110, 123, 255, 0.1) 50%,
+      var(--glow-accent) 50%,
       transparent 100%);
   background-size: 200% 100%;
   animation: shimmer 3s ease-in-out infinite;

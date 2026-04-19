@@ -40,7 +40,7 @@ export function Experience() {
                     {/* Animated timeline line */}
                     <div className="absolute left-4 top-0 h-full w-px bg-(--color-border) md:left-1/2 md:-translate-x-px">
                         <motion.div
-                            className="h-full w-full bg-linear-to-b from-primary via-purple to-primary-light"
+                            className="h-full w-full bg-linear-to-b from-foreground/40 via-foreground/20 to-foreground/40"
                             style={!reducedMotion ? { height: lineHeight } : { height: "100%" }}
                         />
                     </div>
@@ -152,14 +152,14 @@ function ExperienceItem({ experience, index, reducedMotion }: ExperienceItemProp
                 >
                     {/* Outer glow ring */}
                     <motion.div
-                        className="absolute -inset-3 rounded-full bg-primary/20"
+                        className="absolute -inset-3 rounded-full bg-foreground/10"
                         initial={{ opacity: 0, scale: 0.5 }}
                         whileHover={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.3 }}
                     />
                     {/* Pulse ring */}
                     <motion.div
-                        className="absolute -inset-2 rounded-full border border-primary/30"
+                        className="absolute -inset-2 rounded-full border border-foreground/20"
                         animate={
                             !reducedMotion
                                 ? {
@@ -172,8 +172,8 @@ function ExperienceItem({ experience, index, reducedMotion }: ExperienceItemProp
                     />
                     {/* Inner dot */}
                     <motion.div
-                        className="relative h-4 w-4 rounded-full border-2 border-primary bg-background"
-                        whileHover={{ scale: 1.3, backgroundColor: "var(--color-primary)" }}
+                        className="relative h-4 w-4 rounded-full border-2 border-foreground bg-background"
+                        whileHover={{ scale: 1.3, backgroundColor: "var(--color-foreground)" }}
                         transition={{ type: "spring", stiffness: 400, damping: 25 }}
                     />
                 </motion.div>
@@ -189,7 +189,7 @@ function ExperienceItem({ experience, index, reducedMotion }: ExperienceItemProp
                 viewport={{ once: true }}
             >
                 <motion.span
-                    className="inline-flex items-center gap-2 text-lg font-semibold text-primary-light"
+                    className="inline-flex items-center gap-2 text-lg font-semibold text-foreground"
                     whileHover={!reducedMotion ? { x: isEven ? -5 : 5 } : {}}
                     transition={{ type: "spring", stiffness: 300, damping: 25 }}
                 >
@@ -210,7 +210,7 @@ function ExperienceItem({ experience, index, reducedMotion }: ExperienceItemProp
                 {/* Mobile date */}
                 <motion.span
                     variants={itemVariants}
-                    className="mb-2 inline-flex items-center gap-2 text-sm font-semibold text-primary-light md:hidden"
+                    className="mb-2 inline-flex items-center gap-2 text-sm font-semibold text-foreground md:hidden"
                 >
                     <Calendar className="h-3 w-3" />
                     {experience.period}
@@ -221,8 +221,8 @@ function ExperienceItem({ experience, index, reducedMotion }: ExperienceItemProp
                     whileHover={
                         !reducedMotion
                             ? {
-                                borderColor: "rgba(110, 123, 255, 0.3)",
-                                boxShadow: "0 0 40px -10px rgba(110, 123, 255, 0.3)",
+                                borderColor: "var(--color-foreground-tertiary)",
+                                boxShadow: "0 0 40px -10px var(--glow-accent)",
                                 y: -5,
                             }
                             : {}
@@ -231,7 +231,7 @@ function ExperienceItem({ experience, index, reducedMotion }: ExperienceItemProp
                 >
                     {/* Corner glow */}
                     <motion.div
-                        className="pointer-events-none absolute -right-px -top-px h-20 w-20 rounded-bl-2xl bg-linear-to-bl from-primary/10 to-transparent"
+                        className="pointer-events-none absolute -right-px -top-px h-20 w-20 rounded-bl-2xl bg-linear-to-bl from-foreground/5 to-transparent"
                         initial={{ opacity: 0 }}
                         whileHover={{ opacity: 1 }}
                         transition={{ duration: 0.3 }}
@@ -242,7 +242,7 @@ function ExperienceItem({ experience, index, reducedMotion }: ExperienceItemProp
                             {experience.title}
                         </h3>
                         <motion.div
-                            className={`mt-1 flex items-center gap-2 text-accent ${!isEven ? "md:justify-end" : ""
+                            className={`mt-1 flex items-center gap-2 text-foreground-muted ${!isEven ? "md:justify-end" : ""
                                 }`}
                             whileHover={!reducedMotion ? { x: isEven ? 5 : -5 } : {}}
                             transition={{ type: "spring", stiffness: 300, damping: 25 }}

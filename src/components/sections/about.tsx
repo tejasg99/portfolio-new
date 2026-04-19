@@ -31,7 +31,7 @@ export function About() {
         <SectionWrapper id="about" className="relative overflow-hidden">
             {/* Background gradient */}
             <ParallaxWrapper speed={0.3} direction="down">
-                <div className="pointer-events-none absolute -right-40 top-1/4 h-100 w-100 rounded-full bg-primary/5 blur-3xl" />
+                <div className="pointer-events-none absolute -right-40 top-1/4 h-100 w-100 rounded-full bg-foreground/5 blur-3xl" />
             </ParallaxWrapper>
 
             <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
@@ -54,7 +54,7 @@ export function About() {
                                 transition={{ type: "spring", stiffness: 300, damping: 25 }}
                             />
                             <motion.div
-                                className="absolute -right-4 -top-4 h-32 w-32 rounded-2xl border border-primary/20 bg-primary/5"
+                                className="absolute -right-4 -top-4 h-32 w-32 rounded-2xl border border-foreground/10 bg-foreground/5"
                                 animate={
                                     !reducedMotion
                                         ? { y: [0, -10, 0], rotate: [0, 2, 0] }
@@ -63,7 +63,7 @@ export function About() {
                                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
                             />
                             <motion.div
-                                className="absolute -bottom-4 -left-4 h-24 w-24 rounded-xl border border-accent/20 bg-accent/5"
+                                className="absolute -bottom-4 -left-4 h-24 w-24 rounded-xl border border-foreground/10 bg-foreground/5"
                                 animate={
                                     !reducedMotion
                                         ? { y: [0, 10, 0], rotate: [0, -2, 0] }
@@ -84,7 +84,7 @@ export function About() {
                 <div className="space-y-6">
                     <StaggerWrapper className="space-y-6 text-lg leading-relaxed text-foreground-muted">
                         <StaggerItem>
-                            <p className="relative pl-6 before:absolute before:left-0 before:top-0 before:h-full before:w-1 before:rounded-full before:bg-linear-to-b before:from-primary/20 before:to-purple">
+                            <p className="relative pl-6 before:absolute before:left-0 before:top-0 before:h-full before:w-1 before:rounded-full before:bg-linear-to-b before:from-foreground/20 before:to-foreground/5">
                                 I&apos;m a full stack developer passionate about building
                                 applications that are not only functional but also delightful to
                                 use. With expertise spanning from React and Next.js on the
@@ -115,7 +115,7 @@ export function About() {
                             {facts.map((fact, index) => (
                                 <motion.div
                                     key={fact.label}
-                                    className="rounded-xl border border-(--color-border) bg-card p-4 transition-all duration-300 hover:border-primary/30"
+                                    className="rounded-xl border border-(--color-border) bg-card p-4 transition-all duration-300 hover:border-foreground/20"
                                     initial={{ opacity: 0, y: 20 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}

@@ -13,15 +13,15 @@ const badgeVariants = cva(
           "bg-[var(--color-background-secondary)] text-[var(--color-foreground-muted)] border border-[var(--color-border)]",
         outline:
           "border border-[var(--color-border)] text-[var(--color-foreground-secondary)] bg-transparent",
-        // Primary glow badge
+        // Monochrome primary badge
         primary:
-          "bg-[var(--color-primary)]/10 text-[var(--color-primary-light)] border border-[var(--color-primary)]/20",
-        // Accent neon green badge
+          "bg-[var(--color-foreground)]/10 text-[var(--color-foreground-muted)] border border-[var(--color-foreground)]/15",
+        // Monochrome accent badge (same as primary for neutrality)
         accent:
-          "bg-[var(--color-accent)]/10 text-[var(--color-accent)] border border-[var(--color-accent)]/20",
-        // Gradient badge
+          "bg-[var(--color-foreground)]/10 text-[var(--color-foreground-muted)] border border-[var(--color-foreground)]/15",
+        // Neutral gradient badge
         gradient:
-          "bg-gradient-to-r from-[var(--color-primary)]/10 to-[var(--color-purple)]/10 text-[var(--color-primary-light)] border border-[var(--color-primary)]/10",
+          "bg-[var(--color-foreground)]/8 text-[var(--color-foreground-muted)] border border-[var(--color-foreground)]/10",
       },
     },
     defaultVariants: {

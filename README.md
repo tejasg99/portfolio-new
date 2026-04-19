@@ -1,24 +1,25 @@
 # Portfolio - Full Stack Developer
 
-A modern, animated portfolio website built with Next.js 16, featuring a futuristic dark theme with smooth animations and premium UI/UX.
+A modern, animated portfolio website built with Next.js 16, featuring a sophisticated monochrome dark/light mode toggle system with subtle glow effects and premium UI/UX.
 
 ## ✨ Features
 
 - **Modern Tech Stack**: Next.js 16 (App Router), TypeScript, Tailwind CSS v4
 - **Smooth Animations**: Framer Motion for scroll-triggered reveals, micro-interactions, and parallax effects, Lenis for smooth scroll
-- **Premium Dark Theme**: Futuristic design with electric blue-purple accents and neon green highlights
+- **Monochrome Dark/Light Theme**: Sophisticated neutral color palette with `next-themes` toggle, featuring monochrome glow accents
 - **Responsive Design**: Mobile-first approach with fluid layouts
 - **Accessibility**: Reduced motion support, semantic HTML, keyboard navigation
 - **Performance**: Optimized for Core Web Vitals with smooth 60fps animations
 
 ## 🎨 Design Features
 
-- Vertical radial spotlight gradients
+- Strictly neutral monochrome color palette (no blue, green, or colored accents)
+- Dark/Light mode toggle with seamless transitions
 - Glassmorphism cards with subtle reflections
 - Magnetic button interactions
 - Brand-colored skill icons with dynamic glows
 - Animated timeline with scroll-based reveals
-- Particle effects and floating elements
+- Subtle monochrome glow effects on interactive elements
 
 ## 🛠️ Tech Stack
 
@@ -28,6 +29,7 @@ A modern, animated portfolio website built with Next.js 16, featuring a futurist
 | Language | TypeScript (strict) |
 | Styling | Tailwind CSS v4, CSS Variables |
 | Animations | Framer Motion |
+| Theme | next-themes (dark/light mode) |
 | Smooth Scroll | Lenis |
 | Icons | Lucide React, react-icons |
 | UI Components | shadcn/ui (customized) |
@@ -76,7 +78,7 @@ src/
 │   ├── globals.css         # Global styles & CSS variables
 │   └── icon.png            # favicon
 ├── components/
-│   ├── layout/             # Navbar, smooth scroll provider
+│   ├── layout/             # Navbar, theme provider/toggle, smooth scroll
 │   ├── motion/             # Reusable animation components
 │   ├── sections/           # Page sections (Hero, About, etc.)
 │   └── ui/                 # UI components (Button, Card, etc.)
@@ -104,10 +106,10 @@ Edit src/lib/constants.ts to update:
 
 ### Theme Colors
 Modify CSS variables in src/app/globals.css:
-- Primary colors (blue-purple)
-- Accent color (neon green)
-- Background shades
-- Text colors
+- Light theme: `:root` block (neutral light palette)
+- Dark theme: `.dark` block (neutral dark palette)
+- Glow accents: `--glow-accent` and `--glow-accent-strong`
+- Text gradients, card surfaces, borders
 
 ### Adding Skills
 - Add skill config in src/lib/skill-data.ts
@@ -119,4 +121,5 @@ Modify CSS variables in src/app/globals.css:
 - Semantic HTML structure
 - Keyboard navigation support
 - Focus states on interactive elements
-- Color contrast compliance
+- Color contrast compliance (both light and dark modes)
+- System theme preference detection

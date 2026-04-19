@@ -78,62 +78,6 @@ export function Hero() {
             id="hero"
             className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden px-6"
         >
-            {/* ========== SPOTLIGHT BACKGROUND ========== */}
-            <div
-                className="pointer-events-none absolute inset-0 -z-10"
-                style={{
-                    overflow: "hidden",
-                    clipPath: "inset(0)",
-                    contain: "paint layout",
-                }}
-            >
-                {/* Animated orbs */}
-                <motion.div
-                    className="absolute left-[10%] top-[20%] h-2 w-2 rounded-full bg-primary"
-                    style={{ willChange: "transform, opacity" }}
-                    animate={
-                        !reducedMotion
-                            ? { y: [0, -20, 0], opacity: [0.5, 1, 0.5] }
-                            : {}
-                    }
-                    transition={{
-                        duration: 4,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                    }}
-                />
-                <motion.div
-                    className="absolute right-[15%] top-[30%] h-1.5 w-1.5 rounded-full bg-accent"
-                    style={{ willChange: "transform, opacity" }}
-                    animate={
-                        !reducedMotion
-                            ? { y: [0, 15, 0], opacity: [0.3, 0.8, 0.3] }
-                            : {}
-                    }
-                    transition={{
-                        duration: 3,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                        delay: 1,
-                    }}
-                />
-                <motion.div
-                    className="absolute left-[20%] bottom-[30%] h-1 w-1 rounded-full bg-purple"
-                    style={{ willChange: "transform, opacity" }}
-                    animate={
-                        !reducedMotion
-                            ? { y: [0, -10, 0], opacity: [0.4, 0.9, 0.4] }
-                            : {}
-                    }
-                    transition={{
-                        duration: 5,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                        delay: 2,
-                    }}
-                />
-            </div>
-
             {/* ========== GRID PATTERN ========== */}
             <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px]"></div>
 
@@ -175,7 +119,7 @@ export function Hero() {
                                     repeatDelay: 3,
                                 }}
                             >
-                                <Sparkles className="h-4 w-4 text-accent" />
+                                <Sparkles className="h-4 w-4 text-foreground" />
                             </motion.span>
                             <span className="text-sm text-foreground-muted">
                                 Available for opportunities
@@ -187,7 +131,7 @@ export function Hero() {
                     <motion.div variants={titleVariants} className="space-y-2">
                         <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
                             <motion.span
-                                className="text-blue-50"
+                                className="text-foreground"
                                 whileHover={
                                     !reducedMotion ? { scale: 1.02 } : {}
                                 }
@@ -280,7 +224,7 @@ export function Hero() {
                             </span>
                             <div className="relative h-14 w-7 rounded-full border border-(--color-border) bg-card/50 p-1.5">
                                 <motion.div
-                                    className="h-2.5 w-full rounded-full bg-linear-to-b from-primary to-primary-light"
+                                    className="h-2.5 w-full rounded-full bg-foreground"
                                     animate={
                                         !reducedMotion ? { y: [0, 24, 0] } : {}
                                     }

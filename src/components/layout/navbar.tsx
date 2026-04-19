@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { SECTIONS } from "@/lib/constants";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { MagneticWrapper } from "@/components/motion/magnetic-wrapper";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Menu, X } from "lucide-react";
 
 export function Navbar() {
@@ -152,7 +153,7 @@ export function Navbar() {
                                         <AnimatePresence>
                                             {activeSection === section.id && (
                                                 <motion.span
-                                                    className="absolute bottom-0 left-1/2 h-0.5 rounded-full bg-linear-to-r from-primary to-primary-light"
+                                                    className="absolute bottom-0 left-1/2 h-0.5 rounded-full bg-foreground"
                                                     initial={{ width: 0, x: "-50%" }}
                                                     animate={{ width: 16, x: "-50%" }}
                                                     exit={{ width: 0, x: "-50%" }}
@@ -165,25 +166,26 @@ export function Navbar() {
                             ))}
                         </ul>
 
-                        {/* CTA Button - Desktop */}
-                        <div className="hidden md:block">
+                        {/* Right Side: Theme Toggle + CTA Button - Desktop */}
+                        <div className="hidden items-center gap-3 md:flex">
+                            <ThemeToggle />
                             <MagneticWrapper strength={0.15}>
                                 <motion.button
                                     onClick={() => scrollToSection("contact")}
-                                    className="group relative overflow-hidden rounded-full bg-linear-to-r from-primary to-primary-light p-px"
+                                    className="group relative overflow-hidden rounded-full bg-primary p-px"
                                     whileHover={
                                         !reducedMotion
                                             ? {
-                                                boxShadow: "0 0 25px -5px rgba(110, 123, 255, 0.6)",
+                                                boxShadow: "0 0 25px -5px var(--glow-accent-strong)",
                                             }
                                             : {}
                                     }
                                     whileTap={!reducedMotion ? { scale: 0.98 } : {}}
                                 >
-                                    <span className="relative flex items-center gap-2 rounded-full bg-background px-5 py-2 text-sm font-medium transition-all duration-300 group-hover:bg-transparent group-hover:text-white">
+                                    <span className="relative flex items-center gap-2 rounded-full bg-background px-5 py-2 text-sm font-medium transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
                                         <span>Let&apos;s Talk</span>
                                         <motion.span
-                                            className="flex h-5 w-5 items-center justify-center rounded-full bg-accent text-background"
+                                            className="flex h-5 w-5 items-center justify-center rounded-full bg-foreground text-background"
                                             whileHover={!reducedMotion ? { x: 3 } : {}}
                                         >
                                             <svg
@@ -205,45 +207,48 @@ export function Navbar() {
                             </MagneticWrapper>
                         </div>
 
-                        {/* Mobile Menu Button */}
-                        <motion.button
-                            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                            className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-(--color-border) bg-card md:hidden"
-                            whileHover={
-                                !reducedMotion
-                                    ? {
-                                        borderColor: "rgba(110, 123, 255, 0.5)",
-                                        backgroundColor: "var(--color-muted)",
-                                    }
-                                    : {}
-                            }
-                            whileTap={!reducedMotion ? { scale: 0.95 } : {}}
-                            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-                        >
-                            <AnimatePresence mode="wait">
-                                {isMobileMenuOpen ? (
-                                    <motion.div
-                                        key="close"
-                                        initial={{ opacity: 0, rotate: -90 }}
-                                        animate={{ opacity: 1, rotate: 0 }}
-                                        exit={{ opacity: 0, rotate: 90 }}
-                                        transition={{ duration: 0.2 }}
-                                    >
-                                        <X className="h-5 w-5 text-foreground" />
-                                    </motion.div>
-                                ) : (
-                                    <motion.div
-                                        key="menu"
-                                        initial={{ opacity: 0, rotate: 90 }}
-                                        animate={{ opacity: 1, rotate: 0 }}
-                                        exit={{ opacity: 0, rotate: -90 }}
-                                        transition={{ duration: 0.2 }}
-                                    >
-                                        <Menu className="h-5 w-5 text-foreground" />
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-                        </motion.button>
+                        {/* Mobile: Theme Toggle + Menu Button */}
+                        <div className="flex items-center gap-2 md:hidden">
+                            <ThemeToggle />
+                            <motion.button
+                                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                                className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-(--color-border) bg-card"
+                                whileHover={
+                                    !reducedMotion
+                                        ? {
+                                            borderColor: "var(--color-foreground-tertiary)",
+                                            backgroundColor: "var(--color-muted)",
+                                        }
+                                        : {}
+                                }
+                                whileTap={!reducedMotion ? { scale: 0.95 } : {}}
+                                aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                            >
+                                <AnimatePresence mode="wait">
+                                    {isMobileMenuOpen ? (
+                                        <motion.div
+                                            key="close"
+                                            initial={{ opacity: 0, rotate: -90 }}
+                                            animate={{ opacity: 1, rotate: 0 }}
+                                            exit={{ opacity: 0, rotate: 90 }}
+                                            transition={{ duration: 0.2 }}
+                                        >
+                                            <X className="h-5 w-5 text-foreground" />
+                                        </motion.div>
+                                    ) : (
+                                        <motion.div
+                                            key="menu"
+                                            initial={{ opacity: 0, rotate: 90 }}
+                                            animate={{ opacity: 1, rotate: 0 }}
+                                            exit={{ opacity: 0, rotate: -90 }}
+                                            transition={{ duration: 0.2 }}
+                                        >
+                                            <Menu className="h-5 w-5 text-foreground" />
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
+                            </motion.button>
+                        </div>
                     </motion.div>
                 </nav>
             </motion.header>
@@ -270,7 +275,7 @@ export function Navbar() {
                                 className="h-full w-full"
                                 style={{
                                     background:
-                                        "radial-gradient(ellipse 50% 50% at 50% 100%, rgba(110, 123, 255, 0.15) 0%, transparent 70%)",
+                                        "radial-gradient(ellipse 50% 50% at 50% 100%, var(--glow-accent) 0%, transparent 70%)",
                                 }}
                             />
                         </motion.div>
@@ -298,7 +303,7 @@ export function Navbar() {
                                     >
                                         <span className="relative z-10">{section.label}</span>
                                         <motion.span
-                                            className="absolute left-0 top-1/2 h-8 w-1 -translate-y-1/2 rounded-full bg-linear-to-b from-primary to-primary-light"
+                                            className="absolute left-0 top-1/2 h-8 w-1 -translate-y-1/2 rounded-full bg-foreground"
                                             initial={{ opacity: 0, scaleY: 0 }}
                                             animate={{
                                                 opacity: activeSection === section.id ? 1 : 0,
@@ -321,11 +326,11 @@ export function Navbar() {
                             >
                                 <motion.button
                                     onClick={() => scrollToSection("contact")}
-                                    className="flex items-center gap-3 rounded-full bg-linear-to-r from-primary to-primary-light px-8 py-4 text-lg font-medium text-white shadow-[0_0_30px_-5px_rgba(110,123,255,0.5)]"
+                                    className="flex items-center gap-3 rounded-full bg-primary px-8 py-4 text-lg font-medium text-primary-foreground shadow-[0_0_30px_-5px_var(--glow-accent)]"
                                     whileHover={
                                         !reducedMotion
                                             ? {
-                                                boxShadow: "0 0 40px -5px rgba(110, 123, 255, 0.7)",
+                                                boxShadow: "0 0 40px -5px var(--glow-accent-strong)",
                                                 scale: 1.02,
                                             }
                                             : {}
@@ -333,7 +338,7 @@ export function Navbar() {
                                     whileTap={!reducedMotion ? { scale: 0.98 } : {}}
                                 >
                                     Let&apos;s Talk
-                                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-background">
+                                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary-foreground text-primary">
                                         <svg
                                             className="h-3.5 w-3.5"
                                             fill="none"
@@ -365,7 +370,7 @@ export function Navbar() {
                                         href={link === "GitHub" ? "https://github.com" : "https://linkedin.com"}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-foreground-secondary transition-colors hover:text-accent"
+                                        className="text-foreground-secondary transition-colors hover:text-foreground"
                                         initial={{ opacity: 0, y: 10 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: 0.5 + index * 0.1, duration: 0.3 }}

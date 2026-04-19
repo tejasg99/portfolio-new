@@ -11,7 +11,7 @@ export const SKILL_CONFIGS: Record<string, SkillConfig> = {
     "Next.js": {
         name: "Next.js",
         category: "Frontend",
-        color: "#FFFFFF",
+        color: "#d3d3d3ff",
         bgColor: "rgba(255, 255, 255, 0.1)",
         glowColor: "rgba(255, 255, 255, 0.4)",
     },
@@ -156,9 +156,9 @@ export function getSkillConfig(skillName: string): SkillConfig {
         SKILL_CONFIGS[skillName] || {
             name: skillName,
             category: "Other",
-            color: "#A3FF12", // Default accent color
-            bgColor: "rgba(163, 255, 18, 0.1)",
-            glowColor: "rgba(163, 255, 18, 0.4)",
+            color: "#A3A3A3", // Default neutral color
+            bgColor: "rgba(163, 163, 163, 0.1)",
+            glowColor: "rgba(163, 163, 163, 0.4)",
         }
     );
 }
