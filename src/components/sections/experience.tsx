@@ -200,7 +200,7 @@ function ExperienceItem({ experience, index, reducedMotion }: ExperienceItemProp
 
             {/* Content */}
             <motion.div
-                className={`pl-12 md:pl-0 ${!isEven ? "md:pr-12 md:text-right" : "md:pl-12"
+                className={`pl-12 md:pl-0 ${!isEven ? "md:pr-12" : "md:pl-12"
                     }`}
                 variants={containerVariants}
                 initial="hidden"
@@ -242,9 +242,8 @@ function ExperienceItem({ experience, index, reducedMotion }: ExperienceItemProp
                             {experience.title}
                         </h3>
                         <motion.div
-                            className={`mt-1 flex items-center gap-2 text-foreground-muted ${!isEven ? "md:justify-end" : ""
-                                }`}
-                            whileHover={!reducedMotion ? { x: isEven ? 5 : -5 } : {}}
+                            className="mt-1 flex items-center gap-2 text-foreground-muted"
+                            whileHover={!reducedMotion ? { x: 5 } : {}}
                             transition={{ type: "spring", stiffness: 300, damping: 25 }}
                         >
                             <Building2 className="h-4 w-4" />
@@ -261,8 +260,7 @@ function ExperienceItem({ experience, index, reducedMotion }: ExperienceItemProp
 
                     <motion.div
                         variants={itemVariants}
-                        className={`flex flex-wrap gap-2 ${!isEven ? "md:justify-end" : ""
-                            }`}
+                        className="flex flex-wrap gap-2"
                     >
                         {experience.technologies.map((tech, techIndex) => (
                             <motion.div
