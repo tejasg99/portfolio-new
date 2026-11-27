@@ -1,3 +1,5 @@
+import type { Project, SkillGroup } from "@/types";
+
 export const SECTIONS = [
     { id: "hero", label: "Home" },
     { id: "about", label: "About" },
@@ -9,59 +11,116 @@ export const SECTIONS = [
 
 export const PERSONAL_INFO = {
     name: "Tejas Gawade",
-    title: "Full Stack Developer",
-    tagline: "Crafting seamless digital experiences from frontend to backend",
+    title: "Full stack developer",
+    headline: "I build FastAPI backends and the Next.js apps that run on them",
+    tagline:
+        "Full stack developer working in Python, FastAPI and PostgreSQL on the server, and Next.js, React and the MERN stack on the client. Most of my time goes into secure auth, data integrity and tests that catch real bugs.",
     email: "tgawade092@gmail.com",
     github: "https://github.com/tejasg99",
     linkedin: "https://www.linkedin.com/in/tejas-gawade-97t",
-    location: "Pune, Maharashtra, India",
+    location: "Pune, India",
     resumeUrl: "https://drive.google.com/file/d/1LJQjdUJs877LvYRdp64WqB8MyIiZm2Kj/view?usp=sharing",
 };
 
-export const SKILLS = [
-    { name: "Next.js", category: "Frontend" },
-    { name: "React", category: "Frontend" },
-    { name: "Tailwind CSS", category: "Styling" },
-    { name: "Node.js", category: "Backend" },
-    { name: "Express", category: "Framework" },
-    { name: "MongoDB", category: "Database" },
-    { name: "PostgreSQL", category: "Database" },
-    { name: "TypeScript", category: "Language" },
-    { name: "Javascript", category: "Language" },
-    { name: "Python", category: "Language" },
-    { name: "C++", category: "Language" },
-    { name: "Git", category: "Version Control" },
-    { name: "Vite", category: "Build Tool" },
-    { name: "React Native", category: "Mobile" },
-    { name: "Expo", category: "Mobile Framework" },
-    { name: "Visual Studio Code", category: "IDE" },
-    { name: "Android Studio", category: "IDE" },
-    { name: "Prisma", category: "ORM" },
-    { name: "Mongoose", category: "ODM" },
+/** Real endpoints from the AI Habit Coach API, shown in the hero panel */
+export const HERO_ENDPOINTS = [
+    { method: "POST", path: "/auth/login", note: "JWT pair, throttled" },
+    { method: "PUT", path: "/onboarding/me", note: "Goal, level, timezone" },
+    { method: "POST", path: "/plan/generate", note: "LLM weekly plan" },
+    { method: "GET", path: "/plan/today", note: "Daily checklist" },
+    { method: "POST", path: "/logs", note: "Idempotent completion" },
+    { method: "GET", path: "/progress/streak", note: "Derived from logs" },
+] as const;
+
+export const SKILL_GROUPS: SkillGroup[] = [
+    {
+        name: "Languages",
+        items: ["Python", "TypeScript", "JavaScript", "SQL", "HTML", "CSS"],
+    },
+    {
+        name: "Backend",
+        items: ["FastAPI", "SQLAlchemy", "Alembic", "Pydantic", "Pytest", "Node.js", "Express", "REST APIs", "JWT"],
+    },
+    {
+        name: "Databases",
+        items: ["PostgreSQL", "MongoDB", "Prisma", "Mongoose", "Supabase"],
+    },
+    {
+        name: "Frontend and mobile",
+        items: ["React", "Next.js", "React Native", "Expo", "Tailwind CSS", "Redux", "TanStack Query", "Socket.io"],
+    },
+    {
+        name: "DevOps and tools",
+        items: ["Docker", "GitHub Actions", "Git", "Render", "Neon", "Postman", "Linux"],
+    },
 ];
 
-export const PROJECTS = [
+export const PROJECTS: Project[] = [
     {
         id: 1,
-        title: "OneLink",
-        description: "A modern, secure platform for sharing content through unique, shareable links. Whether you need to share a quick text note, a code snippet with syntax highlighting, upload a file, or create a link-in-bio page - OneLink handles it all with a clean, minimalist interface.",
-        longDescription: "More detailed description goes here.",
-        tags: ["Next.js", "TypeScript", "Prisma", "Supabase", "Tailwind", "NextAuth", "Zod", "PostgreSQL"],
-        image: "/Project_1.png",
-        link: "https://onelink-new.vercel.app/",
-        github: "https://github.com/tejasg99/onelink",
-        featured: true,
+        title: "AI Habit Coach",
+        kind: "REST API and mobile app",
+        summary:
+            "A habit and fitness coach. After a short onboarding an LLM writes a personalised 7-day plan of workouts, meals and habits, and the API tracks daily completions, streaks and progress, with push reminders at each user's local time.",
+        highlights: [
+            "FastAPI backend with JWT access and refresh tokens, Argon2 hashing and per-account login throttling",
+            "Gemini plan generation validated against a strict Pydantic schema, retried on failure and never stored when invalid",
+            "Idempotency enforced by PostgreSQL constraints, so retries and concurrent requests stay safe",
+            "React Native client in Expo with typed API calls generated from the committed OpenAPI contract",
+        ],
+        figures: [
+            { value: "20", label: "endpoints" },
+            { value: "223", label: "tests" },
+            { value: "97%", label: "coverage" },
+        ],
+        stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "Docker", "GitHub Actions", "React Native", "Expo"],
+        previewUrl: "ai-habit-coach-6vmk.onrender.com/docs",
+        links: [
+            { label: "Live API docs", href: "https://ai-habit-coach-6vmk.onrender.com/docs", primary: true },
+            { label: "Backend", href: "https://github.com/tejasg99/ai-habit-coach", github: true },
+            { label: "App", href: "https://github.com/tejasg99/habitcoach-app", github: true },
+        ],
     },
     {
         id: 2,
-        title: "StreamTube",
-        description: "A video-sharing platform, providing users with a responsive interface to interact with features like video streaming, playlists, subscriptions, likes, and channel analytics.",
-        longDescription: "More detailed description goes here.",
-        tags: ["React", "Node.js", "Express", "MongoDB", "Mongoose", "Tailwind", "Redux Toolkit", "Tanstack React Query"],
-        image: "/Project_2.png",
-        link: "https://visitstreamtube.vercel.app/",
-        github: "https://github.com/tejasg99/StreamTube-frontend",
-        featured: true,
+        title: "OneLink",
+        kind: "Link and content sharing",
+        summary:
+            "Share text, syntax-highlighted code snippets, files and link collections through a single URL. Content is stored relationally in PostgreSQL on Supabase through Prisma.",
+        highlights: [
+            "One short link for four kinds of content, with a link-in-bio page builder",
+            "CSRF protection, OAuth sign-in and row level security on both storage and database",
+            "Zod schema validation on inputs, plus rate limiting",
+        ],
+        figures: [
+            { value: "4", label: "content types" },
+            { value: "1", label: "shareable URL" },
+        ],
+        stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Supabase", "NextAuth", "Zod", "Tailwind CSS"],
+        previewUrl: "onelink-new.vercel.app",
+        links: [
+            { label: "Live site", href: "https://onelink-new.vercel.app/", primary: true },
+            { label: "Source", href: "https://github.com/tejasg99/onelink", github: true },
+        ],
+    },
+    {
+        id: 3,
+        title: "Telegram Media Downloader",
+        kind: "Chrome extension",
+        summary:
+            "A Manifest V3 extension that adds download buttons to images, videos, animations and documents in Telegram Web, with a side panel queue that shows progress, transfer rate and time remaining.",
+        highlights: [
+            "Per-item and whole-album download buttons that turn into cancel while a job runs",
+            "Service worker queue with duplicate suppression, retry, cancellation and tab-scoped status updates",
+            "Sequential 512 KiB range transfers written incrementally to OPFS, with an in-memory fallback",
+        ],
+        figures: [
+            { value: "512 KiB", label: "range chunks" },
+            { value: "2", label: "parallel jobs" },
+        ],
+        stack: ["JavaScript", "Chrome Extensions MV3", "Service Workers", "Side Panel API", "OPFS"],
+        previewUrl: "web.telegram.org",
+        links: [{ label: "Source", href: "https://github.com/tejasg99/tele-media-downloader", github: true, primary: true }],
     },
 ];
 

@@ -1,244 +1,110 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { PERSONAL_INFO } from "@/lib/constants";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { HERO_ENDPOINTS, PERSONAL_INFO } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
+import { EASE_OUT } from "@/components/motion/motion-wrapper";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
-import { MagneticWrapper } from "@/components/motion/magnetic-wrapper";
-import { Sparkles } from "lucide-react";
+
+const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
 export function Hero() {
-    const containerRef = useRef<HTMLDivElement>(null);
-    const sectionRef = useRef<HTMLElement>(null);
     const reducedMotion = useReducedMotion();
 
-    const [isTouchDevice, setIsTouchDevice] = useState(false);
-
-    useEffect(() => {
-        const check = () => {
-            setIsTouchDevice(
-                "ontouchstart" in window ||
-                navigator.maxTouchPoints > 0 ||
-                window.matchMedia("(pointer: coarse)").matches
-            );
-        };
-        check();
-        window.addEventListener("resize", check);
-        return () => window.removeEventListener("resize", check);
-    }, []);
-
-    const { scrollYProgress } = useScroll({
-        target: sectionRef,
-        offset: ["start start", "end start"],
-    });
-
-    const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-    const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.95]);
-    const y = useTransform(scrollYProgress, [0, 0.5], [0, 100]);
-
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.15,
-                delayChildren: 0.3,
-            },
-        },
-    };
-
-    const itemVariants = {
-        hidden: { opacity: 0, y: 30 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-                duration: 0.8,
-                ease: [0.16, 1, 0.3, 1] as const,
-            },
-        },
-    };
-
-    const titleVariants = {
-        hidden: { opacity: 0, y: 50 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-                duration: 1,
-                ease: [0.16, 1, 0.3, 1] as const,
-            },
-        },
-    };
+    const rise = (delay: number) =>
+        reducedMotion
+            ? {}
+            : {
+                initial: { opacity: 0, y: 8 },
+                animate: { opacity: 1, y: 0 },
+                transition: { duration: 0.45, ease: EASE_OUT, delay },
+            };
 
     return (
-        <section
-            ref={sectionRef}
-            id="hero"
-            className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden px-6"
-        >
-            {/* ========== GRID PATTERN ========== */}
-            <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px]"></div>
+        <section id="hero" className="relative flex min-h-dvh w-full items-center px-4 pb-16 pt-28 sm:px-6 md:pt-24">
+            <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:gap-16">
+                {/* Copy */}
+                <div>
+                    <motion.p {...rise(0)} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-foreground-muted">
+                        <span className="text-foreground">{PERSONAL_INFO.name}</span>
+                        <span className="h-px w-4 bg-foreground-tertiary" aria-hidden />
+                        <span>{PERSONAL_INFO.title}, {PERSONAL_INFO.location}</span>
+                    </motion.p>
 
-            {/* ========== MAIN CONTENT ========== */}
-            <motion.div
-                ref={containerRef}
-                className="relative z-10 flex flex-col items-center text-center"
-                style={!reducedMotion ? { opacity, scale, y } : {}}
-            >
-                <motion.div
-                    className="space-y-8"
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate="visible"
-                >
-                    {/* Status Badge */}
-                    <motion.div
-                        variants={itemVariants}
-                        className="flex justify-center"
+                    <motion.h1
+                        {...rise(0.05)}
+                        className="mt-6 max-w-[16ch] text-[40px] font-medium leading-[1.06] tracking-[-0.03em] text-foreground text-balance sm:text-5xl lg:text-[60px]"
                     >
-                        <motion.div
-                            className="inline-flex items-center gap-2 rounded-full border border-(--color-border) bg-card/80 px-4 py-2 backdrop-blur-sm"
-                            whileHover={!reducedMotion ? { scale: 1.05 } : {}}
-                            transition={{
-                                type: "spring",
-                                stiffness: 400,
-                                damping: 25,
-                            }}
-                        >
-                            <motion.span
-                                animate={
-                                    !reducedMotion
-                                        ? { rotate: [0, 15, -15, 0] }
-                                        : {}
-                                }
-                                transition={{
-                                    duration: 2,
-                                    repeat: Infinity,
-                                    repeatDelay: 3,
-                                }}
-                            >
-                                <Sparkles className="h-4 w-4 text-foreground" />
-                            </motion.span>
-                            <span className="text-sm text-foreground-muted">
-                                Available for opportunities
-                            </span>
-                        </motion.div>
-                    </motion.div>
+                        {PERSONAL_INFO.headline}
+                    </motion.h1>
 
-                    {/* Name */}
-                    <motion.div variants={titleVariants} className="space-y-2">
-                        <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
-                            <motion.span
-                                className="text-foreground"
-                                whileHover={
-                                    !reducedMotion ? { scale: 1.02 } : {}
-                                }
-                            >
-                                {PERSONAL_INFO.name}
-                            </motion.span>
-                        </h1>
-                    </motion.div>
-
-                    {/* Title */}
-                    <motion.h2
-                        variants={itemVariants}
-                        className="text-xl font-medium text-foreground-muted sm:text-2xl md:text-3xl"
-                    >
-                        {PERSONAL_INFO.title}
-                    </motion.h2>
-
-                    {/* Tagline */}
-                    <motion.p
-                        variants={itemVariants}
-                        className="mx-auto max-w-xl text-base text-foreground-secondary sm:text-lg"
-                    >
+                    <motion.p {...rise(0.1)} className="mt-6 max-w-xl text-lg leading-7 text-foreground-muted">
                         {PERSONAL_INFO.tagline}
                     </motion.p>
 
-                    {/* CTA Buttons */}
-                    <motion.div
-                        variants={itemVariants}
-                        className="flex flex-col items-center gap-4 pt-4 sm:flex-row sm:justify-center"
-                    >
-                        <MagneticWrapper strength={0.2}>
-                            <Button
-                                variant="primary"
-                                size="lg"
-                                className="min-w-45"
-                                onClick={() => {
-                                    document
-                                        .getElementById("projects")
-                                        ?.scrollIntoView({
-                                            behavior: "smooth",
-                                        });
-                                }}
-                            >
-                                View My Work
-                            </Button>
-                        </MagneticWrapper>
-                        <MagneticWrapper strength={0.2}>
-                            <Button
-                                variant="secondary"
-                                size="lg"
-                                className="min-w-45"
-                                onClick={() => {
-                                    document
-                                        .getElementById("contact")
-                                        ?.scrollIntoView({
-                                            behavior: "smooth",
-                                        });
-                                }}
-                            >
-                                Get in Touch
-                            </Button>
-                        </MagneticWrapper>
+                    <motion.div {...rise(0.15)} className="mt-10 flex flex-wrap items-center gap-3">
+                        <Button size="xl" onClick={() => scrollTo("projects")}>
+                            View projects
+                        </Button>
+                        <Button size="xl" variant="secondary" onClick={() => scrollTo("contact")}>
+                            Get in touch
+                        </Button>
                     </motion.div>
-                </motion.div>
 
-                {isTouchDevice ?
-                    <div className="flex flex-col items-center text-foreground-secondary mt-10">
-                        <span className="text-xs uppercase tracking-widest opacity-60">
-                            Scroll to explore
-                        </span>
-                    </div>
-                    :
-                    <motion.div
-                        className="absolute -bottom-35 left-1/2 -translate-x-1/2"
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 1.5, duration: 0.8 }}
-                    >
-                        <motion.div
-                            className="flex flex-col items-center gap-3 text-foreground-secondary"
-                            animate={!reducedMotion ? { y: [0, 8, 0] } : {}}
-                            transition={{
-                                duration: 2,
-                                repeat: Infinity,
-                                ease: "easeInOut",
-                            }}
-                        >
-                            <span className="text-xs uppercase tracking-widest opacity-60">
-                                Scroll to explore
-                            </span>
-                            <div className="relative h-14 w-7 rounded-full border border-(--color-border) bg-card/50 p-1.5">
-                                <motion.div
-                                    className="h-2.5 w-full rounded-full bg-foreground"
-                                    animate={
-                                        !reducedMotion ? { y: [0, 24, 0] } : {}
-                                    }
-                                    transition={{
-                                        duration: 1.5,
-                                        repeat: Infinity,
-                                        ease: "easeInOut",
-                                    }}
-                                />
-                            </div>
-                        </motion.div>
-                    </motion.div>
-                }
-            </motion.div>
+                    <motion.p {...rise(0.2)} className="mt-8 flex items-center gap-2 text-sm text-foreground-secondary">
+                        <span className="size-1.5 rounded-full bg-positive" aria-hidden />
+                        Available for opportunities
+                    </motion.p>
+                </div>
+
+                {/* Product view: the real API behind AI Habit Coach */}
+                <motion.div {...rise(0.2)}>
+                    <ApiPanel />
+                </motion.div>
+            </div>
         </section>
+    );
+}
+
+function ApiPanel() {
+    return (
+        <figure className="overflow-hidden rounded-2xl border border-border bg-card shadow-(--shadow-float)">
+            <div className="flex h-11 items-center justify-between border-b border-border px-4">
+                <span className="font-mono text-xs text-foreground-muted">ai-habit-coach / API</span>
+                <a
+                    href="https://ai-habit-coach-6vmk.onrender.com/docs"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1 text-xs text-foreground-secondary transition-colors duration-150 hover:text-foreground"
+                >
+                    Swagger docs
+                    <ArrowUpRight className="size-3.5" aria-hidden />
+                </a>
+            </div>
+
+            <ul className="divide-y divide-border">
+                {HERO_ENDPOINTS.map((endpoint) => (
+                    <li key={endpoint.path} className="grid h-11 grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-3 px-4">
+                        <span className="font-mono text-[11px] text-foreground-secondary">{endpoint.method}</span>
+                        <span className="truncate font-mono text-[13px] text-foreground">{endpoint.path}</span>
+                        <span className="hidden text-xs text-foreground-secondary sm:block">{endpoint.note}</span>
+                    </li>
+                ))}
+            </ul>
+
+            <figcaption className="grid grid-cols-3 border-t border-border bg-background-secondary">
+                {[
+                    { value: "223", label: "tests" },
+                    { value: "97%", label: "coverage" },
+                    { value: "7", label: "migrations" },
+                ].map((stat, i) => (
+                    <div key={stat.label} className={i > 0 ? "border-l border-border px-4 py-3" : "px-4 py-3"}>
+                        <p className="font-mono text-base tabular-nums text-foreground">{stat.value}</p>
+                        <p className="text-xs text-foreground-secondary">{stat.label}</p>
+                    </div>
+                ))}
+            </figcaption>
+        </figure>
     );
 }

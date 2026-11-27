@@ -1,176 +1,52 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { MotionWrapper } from "@/components/motion/motion-wrapper";
-import { StaggerWrapper, StaggerItem } from "@/components/motion/stagger-wrapper";
-import { CountUp } from "@/components/motion/count-up";
-import { ParallaxWrapper } from "@/components/motion/parallax-wrapper";
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { PERSONAL_INFO } from "@/lib/constants";
 
+const facts = [
+    { label: "Location", value: PERSONAL_INFO.location },
+    { label: "Focus", value: "Python APIs and Next.js apps" },
+    { label: "Education", value: "MCA, Lovely Professional University, 2025" },
+    { label: "Status", value: "Available for opportunities" },
+];
+
 export function About() {
-    const reducedMotion = useReducedMotion();
-
-    const stats = [
-        { value: 5, suffix: "+", label: "Projects Completed" },
-        { value: 5, suffix: "+", label: "Technologies" },
-        { value: 100, suffix: "%", label: "Dedication" },
-        { value: 100, suffix: "%", label: "Eagerness to learn" },
-    ];
-
-    const facts = [
-        { label: "Location", value: PERSONAL_INFO.location },
-        { label: "Focus", value: "Full Stack" },
-        { label: "Experienced in", value: "Web & Mobile development" },
-        { label: "Status", value: "Available" },
-    ];
-
     return (
-        <SectionWrapper id="about" className="relative overflow-hidden">
-            {/* Background gradient */}
-            <ParallaxWrapper speed={0.3} direction="down">
-                <div className="pointer-events-none absolute -right-40 top-1/4 h-100 w-100 rounded-full bg-foreground/5 blur-3xl" />
-            </ParallaxWrapper>
+        <SectionWrapper id="about">
+            <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+                <MotionWrapper>
+                    <SectionHeading index="01" label="About" title="Python on the server, Next.js and MERN on the client" />
+                </MotionWrapper>
 
-            <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-                {/* Left Column */}
-                <div>
-                    <MotionWrapper>
-                        <SectionHeading
-                            label="About Me"
-                            title="Crafting digital"
-                            titleHighlight="experiences"
-                        />
-                    </MotionWrapper>
+                <MotionWrapper delay={0.05} className="space-y-5 text-[17px] leading-7 text-foreground-muted">
+                    <p>
+                        I&apos;m a full stack developer. On the server I build REST APIs with Python, FastAPI,
+                        SQLAlchemy and PostgreSQL, with JWT auth, schema migrations, LLM integration and test
+                        suites that run in CI on every push.
+                    </p>
+                    <p>
+                        On the client side I work in Next.js, React and TypeScript, and in the MERN stack with
+                        Node.js, Express and MongoDB. I&apos;ve shipped frontend features at an AI product studio and
+                        worked on a production React Native app on the Play Store.
+                    </p>
+                    <p>
+                        I like letting the database enforce the rules, treating model output as untrusted input,
+                        and writing code the next person can read. Away from the keyboard I play musical
+                        instruments.
+                    </p>
 
-                    {/* Decorative element */}
-                    <MotionWrapper delay={0.2} className="mt-8 hidden lg:block">
-                        <div className="relative h-64 w-64">
-                            <motion.div
-                                className="absolute inset-0 rounded-3xl border border-(--color-border) bg-linear-to-br from-card to-transparent"
-                                whileHover={!reducedMotion ? { scale: 1.02 } : {}}
-                                transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                            />
-                            <motion.div
-                                className="absolute -right-4 -top-4 h-32 w-32 rounded-2xl border border-foreground/10 bg-foreground/5"
-                                animate={
-                                    !reducedMotion
-                                        ? { y: [0, -10, 0], rotate: [0, 2, 0] }
-                                        : {}
-                                }
-                                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                            />
-                            <motion.div
-                                className="absolute -bottom-4 -left-4 h-24 w-24 rounded-xl border border-foreground/10 bg-foreground/5"
-                                animate={
-                                    !reducedMotion
-                                        ? { y: [0, 10, 0], rotate: [0, -2, 0] }
-                                        : {}
-                                }
-                                transition={{
-                                    duration: 5,
-                                    repeat: Infinity,
-                                    ease: "easeInOut",
-                                    delay: 1,
-                                }}
-                            />
-                        </div>
-                    </MotionWrapper>
-                </div>
-
-                {/* Right Column */}
-                <div className="space-y-6">
-                    <StaggerWrapper className="space-y-6 text-lg leading-relaxed text-foreground-muted">
-                        <StaggerItem>
-                            <p className="relative pl-6 before:absolute before:left-0 before:top-0 before:h-full before:w-1 before:rounded-full before:bg-linear-to-b before:from-foreground/20 before:to-foreground/5">
-                                I&apos;m a full stack developer passionate about building
-                                applications that are not only functional but also delightful to
-                                use. With expertise spanning from React and Next.js on the
-                                frontend to Node.js and databases on the backend, I bring ideas
-                                to life.
-                            </p>
-                        </StaggerItem>
-                        <StaggerItem>
-                            <p>
-                                My journey in development has led me through various
-                                technologies, from building responsive web applications to
-                                crafting mobile experiences with React Native. I believe in
-                                writing clean, maintainable code that scales.
-                            </p>
-                        </StaggerItem>
-                        <StaggerItem>
-                            <p>
-                                When I&apos;m not coding, you&apos;ll find me exploring new
-                                technologies, contributing to open source, or diving deep into
-                                the latest in the web development ecosystem or playing musical instruments.
-                            </p>
-                        </StaggerItem>
-                    </StaggerWrapper>
-
-                    {/* Quick facts */}
-                    <MotionWrapper delay={0.4}>
-                        <div className="grid grid-cols-2 gap-4 pt-4">
-                            {facts.map((fact, index) => (
-                                <motion.div
-                                    key={fact.label}
-                                    className="rounded-xl border border-(--color-border) bg-card p-4 transition-all duration-300 hover:border-foreground/20"
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{
-                                        delay: 0.1 * index,
-                                        duration: 0.5,
-                                        ease: [0.16, 1, 0.3, 1],
-                                    }}
-                                    whileHover={
-                                        !reducedMotion ? { y: -2, scale: 1.02 } : {}
-                                    }
-                                >
-                                    <p className="text-xs uppercase tracking-wider text-foreground-secondary">
-                                        {fact.label}
-                                    </p>
-                                    <p className="mt-1 font-semibold text-foreground">
-                                        {fact.value}
-                                    </p>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </MotionWrapper>
-                </div>
+                    <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border pt-0 sm:grid-cols-2">
+                        {facts.map((fact) => (
+                            <div key={fact.label} className="bg-card px-4 py-3">
+                                <dt className="text-xs text-foreground-secondary">{fact.label}</dt>
+                                <dd className="mt-1 text-sm text-foreground">{fact.value}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </MotionWrapper>
             </div>
-
-            {/* Stats */}
-            <MotionWrapper delay={0.3}>
-                <div className="mt-20 grid grid-cols-2 gap-6 border-t border-(--color-border) pt-16 md:grid-cols-4">
-                    {stats.map((stat, index) => (
-                        <motion.div
-                            key={stat.label}
-                            className="group text-center"
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{
-                                delay: 0.1 * index,
-                                duration: 0.6,
-                                ease: [0.16, 1, 0.3, 1],
-                            }}
-                        >
-                            <p className="text-4xl font-bold text-gradient transition-all duration-300 group-hover:text-glow-primary md:text-5xl">
-                                <CountUp
-                                    value={stat.value}
-                                    suffix={stat.suffix}
-                                    duration={2.5}
-                                />
-                            </p>
-                            <p className="mt-2 text-sm text-foreground-secondary">
-                                {stat.label}
-                            </p>
-                        </motion.div>
-                    ))}
-                </div>
-            </MotionWrapper>
         </SectionWrapper>
     );
 }

@@ -1,299 +1,83 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { ArrowUp, ArrowUpRight, FileText, Mail } from "lucide-react";
+import { FiGithub, FiLinkedin } from "react-icons/fi";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
-import { PERSONAL_INFO } from "@/lib/constants";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { MotionWrapper } from "@/components/motion/motion-wrapper";
 import { Button } from "@/components/ui/button";
-import { MagneticWrapper } from "@/components/motion/magnetic-wrapper";
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
-import { Mail, FileText, ArrowUpRight } from "lucide-react";
-import { FiGithub as Github, FiLinkedin as Linkedin } from "react-icons/fi";
+import { PERSONAL_INFO } from "@/lib/constants";
+
+const links = [
+    { label: "GitHub", href: PERSONAL_INFO.github, icon: FiGithub },
+    { label: "LinkedIn", href: PERSONAL_INFO.linkedin, icon: FiLinkedin },
+    { label: "Resume", href: PERSONAL_INFO.resumeUrl, icon: FileText },
+];
 
 export function Contact() {
-    const currentYear = new Date().getFullYear();
-    const reducedMotion = useReducedMotion();
-
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-                delayChildren: 0.2,
-            },
-        },
-    };
-
-    const itemVariants = {
-        hidden: { opacity: 0, y: 30 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-                duration: 0.6,
-                ease: [0.16, 1, 0.3, 1] as const,
-            },
-        },
-    };
-
-    const socialLinks = [
-        {
-            href: PERSONAL_INFO.github,
-            icon: Github,
-            label: "GitHub",
-        },
-        {
-            href: PERSONAL_INFO.linkedin,
-            icon: Linkedin,
-            label: "LinkedIn",
-        },
-        {
-            href: `mailto:${PERSONAL_INFO.email}`,
-            icon: Mail,
-            label: "Email",
-        },
-    ];
+    const year = new Date().getFullYear();
 
     return (
-        <SectionWrapper id="contact" className="relative overflow-hidden">
-            {/* Animated particles */}
-            {!reducedMotion && (
-                <>
-                    <motion.div
-                        className="pointer-events-none absolute left-[20%] top-[20%] h-1 w-1 rounded-full bg-foreground/20"
-                        animate={{
-                            y: [0, -30, 0],
-                            opacity: [0.3, 0.8, 0.3],
-                            scale: [1, 1.5, 1],
-                        }}
-                        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+        <SectionWrapper id="contact" className="pb-12 md:pb-12">
+            <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
+                <MotionWrapper>
+                    <SectionHeading
+                        index="05"
+                        label="Contact"
+                        title="Looking for a developer who can own the API and the app"
+                        description="I'm open to new roles and interesting projects. Email is the quickest way to reach me."
                     />
-                    <motion.div
-                        className="pointer-events-none absolute right-[25%] top-[30%] h-1.5 w-1.5 rounded-full bg-foreground/15"
-                        animate={{
-                            y: [0, 20, 0],
-                            opacity: [0.2, 0.6, 0.2],
-                            scale: [1, 1.3, 1],
-                        }}
-                        transition={{
-                            duration: 5,
-                            repeat: Infinity,
-                            ease: "easeInOut",
-                            delay: 1,
-                        }}
-                    />
-                    <motion.div
-                        className="pointer-events-none absolute left-[30%] bottom-[40%] h-0.5 w-0.5 rounded-full bg-foreground/10"
-                        animate={{
-                            y: [0, -15, 0],
-                            opacity: [0.4, 0.9, 0.4],
-                        }}
-                        transition={{
-                            duration: 3,
-                            repeat: Infinity,
-                            ease: "easeInOut",
-                            delay: 2,
-                        }}
-                    />
-                </>
-            )}
-
-            {/* Grid pattern */}
-            <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(128,128,128,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(128,128,128,0.02)_1px,transparent_1px)] bg-size-[60px_60px] mask-[radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
-
-            <div className="relative z-10 flex flex-col items-center text-center">
-                <motion.div
-                    className="max-w-2xl space-y-8"
-                    variants={containerVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.3 }}
-                >
-                    {/* Label */}
-                    <motion.div variants={itemVariants} className="inline-flex items-center gap-3">
-                        <motion.span
-                            className="h-px w-8 bg-linear-to-r from-transparent to-foreground/50"
-                            initial={{ scaleX: 0, originX: 0 }}
-                            whileInView={{ scaleX: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.3, duration: 0.6 }}
-                        />
-                        <span className="text-sm font-medium uppercase tracking-widest text-foreground-muted">
-                            Get in Touch
-                        </span>
-                        <motion.span
-                            className="h-px w-8 bg-linear-to-l from-transparent to-foreground/50"
-                            initial={{ scaleX: 0, originX: 1 }}
-                            whileInView={{ scaleX: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.3, duration: 0.6 }}
-                        />
-                    </motion.div>
-
-                    {/* Heading */}
-                    <motion.h2
-                        variants={itemVariants}
-                        className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl"
-                    >
-                        <span className="text-gradient">Let&apos;s build something</span>
-                        <br />
-                        <span className="text-foreground">amazing together</span>
-                    </motion.h2>
-
-                    <motion.p
-                        variants={itemVariants}
-                        className="text-lg text-foreground-muted md:text-xl"
-                    >
-                        I&apos;m currently open to new opportunities and interesting projects.
-                        Whether you have a question or just want to say hi, feel free to
-                        reach out!
-                    </motion.p>
-
-                    {/* Primary CTA */}
-                    <motion.div variants={itemVariants} className="pt-4">
-                        <MagneticWrapper strength={0.15}>
-                            <Button variant="primary" size="xl" className="group" asChild>
-                                <a href={`mailto:${PERSONAL_INFO.email}`}>
-                                    <Mail className="mr-3 h-5 w-5" />
-                                    Send me an email
-                                    <motion.span
-                                        className="ml-2"
-                                        animate={!reducedMotion ? { x: [0, 3, 0], y: [0, -3, 0] } : {}}
-                                        transition={{ duration: 1.5, repeat: Infinity }}
-                                    >
-                                        <ArrowUpRight className="h-4 w-4" />
-                                    </motion.span>
-                                </a>
-                            </Button>
-                        </MagneticWrapper>
-                    </motion.div>
-
-                    {/* Secondary links */}
-                    <motion.div
-                        variants={itemVariants}
-                        className="flex flex-wrap items-center justify-center gap-4 pt-4"
-                    >
-                        <MagneticWrapper strength={0.1}>
-                            <Button variant="secondary" size="lg" asChild>
-                                <a
-                                    href={PERSONAL_INFO.github}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <Github className="mr-2 h-5 w-5" />
-                                    GitHub
-                                </a>
-                            </Button>
-                        </MagneticWrapper>
-                        <MagneticWrapper strength={0.1}>
-                            <Button variant="secondary" size="lg" asChild>
-                                <a
-                                    href={PERSONAL_INFO.linkedin}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <Linkedin className="mr-2 h-5 w-5" />
-                                    LinkedIn
-                                </a>
-                            </Button>
-                        </MagneticWrapper>
-                        <MagneticWrapper strength={0.1}>
-                            <Button variant="ghost" size="lg" asChild>
-                                <a href={PERSONAL_INFO.resumeUrl} target="_blank" rel="noopener noreferrer">
-                                    <FileText className="mr-2 h-5 w-5" />
-                                    Resume
-                                </a>
-                            </Button>
-                        </MagneticWrapper>
-                    </motion.div>
-
-                    {/* Email display */}
-                    <motion.div variants={itemVariants} className="pt-8">
-                        <p className="text-sm text-foreground-secondary">
-                            Or reach me directly at
-                        </p>
-                        <motion.a
+                    <div className="mt-8 flex flex-wrap items-center gap-3">
+                        <Button size="xl" asChild>
+                            <a href={`mailto:${PERSONAL_INFO.email}`}>
+                                <Mail aria-hidden />
+                                Send an email
+                            </a>
+                        </Button>
+                        <a
                             href={`mailto:${PERSONAL_INFO.email}`}
-                            className="mt-2 inline-block text-lg font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-all duration-300 hover:decoration-foreground"
-                            whileHover={!reducedMotion ? { scale: 1.02 } : {}}
-                            transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                            className="px-2 font-mono text-sm text-foreground-muted underline decoration-foreground-tertiary underline-offset-4 transition-colors duration-150 hover:text-foreground hover:decoration-foreground"
                         >
                             {PERSONAL_INFO.email}
-                        </motion.a>
-                    </motion.div>
-                </motion.div>
-
-                {/* Footer */}
-                <motion.footer
-                    className="mt-24 w-full border-t border-(--color-border) pt-8"
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.5, duration: 0.6 }}
-                >
-                    <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
-                        {/* Copyright */}
-                        <motion.p
-                            className="text-sm text-foreground-secondary"
-                            initial={{ opacity: 0 }}
-                            whileInView={{ opacity: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.6 }}
-                        >
-                            © {currentYear}{" "}
-                            <span className="text-foreground">
-                                {PERSONAL_INFO.name}
-                            </span>
-                            . Crafted with care.
-                        </motion.p>
-
-                        {/* Social links */}
-                        <div className="flex items-center gap-3">
-                            {socialLinks.map((link, index) => (
-                                <MagneticWrapper key={link.label} strength={0.3}>
-                                    <motion.a
-                                        href={link.href}
-                                        className="group flex h-10 w-10 items-center justify-center rounded-full border border-(--color-border) bg-card transition-all duration-300 hover:border-foreground/30 hover:bg-foreground/5 hover:shadow-[0_0_20px_-5px_var(--glow-accent)]"
-                                        target={link.href.startsWith("mailto") ? undefined : "_blank"}
-                                        rel={link.href.startsWith("mailto") ? undefined : "noopener noreferrer"}
-                                        aria-label={link.label}
-                                        initial={{ opacity: 0, y: 20 }}
-                                        whileInView={{ opacity: 1, y: 0 }}
-                                        viewport={{ once: true }}
-                                        transition={{ delay: 0.7 + index * 0.1, duration: 0.5 }}
-                                        whileHover={!reducedMotion ? { y: -3 } : {}}
-                                    >
-                                        <link.icon
-                                            className="h-4 w-4 text-foreground-secondary transition-colors group-hover:text-foreground"
-                                        />
-                                    </motion.a>
-                                </MagneticWrapper>
-                            ))}
-                        </div>
-
-                        {/* Back to top */}
-                        <motion.button
-                            onClick={() => {
-                                document.getElementById("hero")?.scrollIntoView({ behavior: "smooth" });
-                            }}
-                            className="group flex items-center gap-2 text-sm text-foreground-secondary transition-colors hover:text-foreground cursor-pointer"
-                            initial={{ opacity: 0 }}
-                            whileInView={{ opacity: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.8 }}
-                            whileHover={!reducedMotion ? { y: -2 } : {}}
-                        >
-                            Back to top
-                            <motion.span
-                                className="flex h-8 w-8 items-center justify-center rounded-full border border-(--color-border) bg-card transition-all duration-300 group-hover:border-foreground/30 group-hover:shadow-[0_0_15px_-5px_var(--glow-accent)]"
-                                whileHover={!reducedMotion ? { y: -3 } : {}}
-                            >
-                                <ArrowUpRight className="h-3 w-3 -rotate-45" />
-                            </motion.span>
-                        </motion.button>
+                        </a>
                     </div>
-                </motion.footer>
+                </MotionWrapper>
+
+                <MotionWrapper delay={0.05}>
+                    <ul className="divide-y divide-border border-y border-border">
+                        {links.map((link) => (
+                            <li key={link.label}>
+                                <a
+                                    href={link.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group flex h-14 items-center justify-between text-foreground-muted transition-colors duration-150 hover:text-foreground"
+                                >
+                                    <span className="flex items-center gap-3 text-[15px]">
+                                        <link.icon className="size-4 text-foreground-secondary transition-colors duration-150 group-hover:text-foreground" aria-hidden />
+                                        {link.label}
+                                    </span>
+                                    <ArrowUpRight className="size-4 text-foreground-secondary transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </MotionWrapper>
             </div>
+
+            <footer className="mt-24 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-sm text-foreground-secondary sm:flex-row sm:items-center">
+                <p>
+                    © <span className="font-mono tabular-nums">{year}</span> {PERSONAL_INFO.name}
+                </p>
+                <button
+                    type="button"
+                    onClick={() => document.getElementById("hero")?.scrollIntoView({ behavior: "smooth" })}
+                    className="flex cursor-pointer items-center gap-2 transition-colors duration-150 hover:text-foreground"
+                >
+                    Back to top
+                    <ArrowUp className="size-4" aria-hidden />
+                </button>
+            </footer>
         </SectionWrapper>
     );
 }

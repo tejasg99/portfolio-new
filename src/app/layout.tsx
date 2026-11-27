@@ -1,20 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/layout/smooth-scroll-provider";
 import { Navbar } from "@/components/layout/navbar";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 
-const inter = Inter({
+const geistSans = Geist({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-geist-sans",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-geist-mono",
 });
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAFAFA" },
-    { media: "(prefers-color-scheme: dark)", color: "#0A0A0A" },
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#141415" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -23,9 +29,13 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: "Tejas Gawade | Full Stack Developer",
-  description: "Full Stack Developer specializing in Next.js, React, Node.js, TypeScript, and modern web technologies.",
+  description: "Full stack developer building REST APIs with Python, FastAPI and PostgreSQL, and web apps with Next.js, React and the MERN stack.",
   keywords: [
     "Full Stack Developer",
+    "Python Developer",
+    "FastAPI",
+    "PostgreSQL",
+    "MERN",
     "React Developer",
     "Next.js Developer",
     "TypeScript",
@@ -39,7 +49,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Tejas Gawade" }],
   openGraph: {
     title: "Tejas Gawade | Full Stack Developer",
-    description: "Full Stack Developer specializing in Next.js, React, React Native, TypeScript, and modern web technologies.",
+    description: "Full stack developer building REST APIs with Python, FastAPI and PostgreSQL, and web apps with Next.js, React and the MERN stack.",
     type: "website",
   },
 }
@@ -50,7 +60,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <body className="min-h-screen bg-background text-foreground antialiased">
         <ThemeProvider>
           <SmoothScrollProvider>

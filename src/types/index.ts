@@ -1,12 +1,23 @@
+export interface ProjectLink {
+  label: string;
+  href: string;
+  github?: boolean;
+  primary?: boolean;
+}
+
 export interface Project {
   id: number;
   title: string;
-  description: string;
-  longDescription: string;
-  tags: string[];
-  image: string;
-  link: string;
-  github: string;
+  kind: string;
+  summary: string;
+  highlights: string[];
+  figures: { value: string; label: string }[];
+  stack: string[];
+  /** Screenshot path in /public. Leave undefined to show the placeholder frame */
+  image?: string;
+  /** Address shown in the preview frame's top bar */
+  previewUrl: string;
+  links: ProjectLink[];
 }
 
 export interface Experience {
@@ -18,9 +29,9 @@ export interface Experience {
   technologies: string[];
 }
 
-export interface Skill {
+export interface SkillGroup {
   name: string;
-  category: string;
+  items: string[];
 }
 
 export type SectionId = "hero" | "about" | "skills" | "projects" | "experience" | "contact";
