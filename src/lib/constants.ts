@@ -12,7 +12,7 @@ export const SECTIONS = [
 export const PERSONAL_INFO = {
     name: "Tejas Gawade",
     title: "Full stack developer",
-    headline: "I build FastAPI backends and the Next.js apps that run on them",
+    headline: "Jack of all tech – frontend, backend and mobile",
     tagline:
         "Full stack developer working in Python, FastAPI and PostgreSQL on the server, and Next.js, React and the MERN stack on the client. Most of my time goes into secure auth, data integrity and tests that catch real bugs.",
     email: "tgawade092@gmail.com",
@@ -21,16 +21,6 @@ export const PERSONAL_INFO = {
     location: "Pune, India",
     resumeUrl: "https://drive.google.com/file/d/1LJQjdUJs877LvYRdp64WqB8MyIiZm2Kj/view?usp=sharing",
 };
-
-/** Real endpoints from the AI Habit Coach API, shown in the hero panel */
-export const HERO_ENDPOINTS = [
-    { method: "POST", path: "/auth/login", note: "JWT pair, throttled" },
-    { method: "PUT", path: "/onboarding/me", note: "Goal, level, timezone" },
-    { method: "POST", path: "/plan/generate", note: "LLM weekly plan" },
-    { method: "GET", path: "/plan/today", note: "Daily checklist" },
-    { method: "POST", path: "/logs", note: "Idempotent completion" },
-    { method: "GET", path: "/progress/streak", note: "Derived from logs" },
-] as const;
 
 export const SKILL_GROUPS: SkillGroup[] = [
     {
@@ -74,6 +64,8 @@ export const PROJECTS: Project[] = [
             { value: "97%", label: "coverage" },
         ],
         stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "Docker", "GitHub Actions", "React Native", "Expo"],
+        image: "/ai-habit-coach-ss.png",
+        imageSize: { width: 2880, height: 2142 },
         previewUrl: "ai-habit-coach-6vmk.onrender.com/docs",
         links: [
             { label: "Live API docs", href: "https://ai-habit-coach-6vmk.onrender.com/docs", primary: true },
@@ -97,6 +89,8 @@ export const PROJECTS: Project[] = [
             { value: "1", label: "shareable URL" },
         ],
         stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Supabase", "NextAuth", "Zod", "Tailwind CSS"],
+        image: "/onelink-ss.png",
+        imageSize: { width: 1918, height: 905 },
         previewUrl: "onelink-new.vercel.app",
         links: [
             { label: "Live site", href: "https://onelink-new.vercel.app/", primary: true },
@@ -119,6 +113,8 @@ export const PROJECTS: Project[] = [
             { value: "2", label: "parallel jobs" },
         ],
         stack: ["JavaScript", "Chrome Extensions MV3", "Service Workers", "Side Panel API", "OPFS"],
+        image: "/tmd-ss.png",
+        imageSize: { width: 2241, height: 1408 },
         previewUrl: "web.telegram.org",
         links: [{ label: "Source", href: "https://github.com/tejasg99/tele-media-downloader", github: true, primary: true }],
     },

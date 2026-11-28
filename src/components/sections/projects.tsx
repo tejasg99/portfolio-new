@@ -1,19 +1,14 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
-import {
-    motion,
-    useMotionValueEvent,
-    useScroll,
-    useTransform,
-    type MotionValue,
-} from "framer-motion";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { FiGithub } from "react-icons/fi";
 import { PROJECTS } from "@/lib/constants";
 import type { Project } from "@/types";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { TechChip } from "@/components/ui/tech-chip";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { MotionWrapper } from "@/components/motion/motion-wrapper";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
@@ -25,11 +20,30 @@ const HOLD = 0.08;
 /** Viewport heights of scroll per project */
 const VH_PER_PROJECT = 110;
 
-const pad = (n: number) => String(n).padStart(2, "0");
+/**
+ * The sideways carousel needs a wide and tall enough viewport to show a whole
+ * card at once. Phones and short landscape screens get the stacked list.
+ */
+const CAROUSEL_QUERY = "(min-width: 768px) and (min-height: 600px)";
+
+function subscribeCarousel(onChange: () => void) {
+    const mql = window.matchMedia(CAROUSEL_QUERY);
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+}
+
+function useCarouselFits() {
+    return useSyncExternalStore(
+        subscribeCarousel,
+        () => window.matchMedia(CAROUSEL_QUERY).matches,
+        () => true
+    );
+}
 
 export function Projects() {
     const reducedMotion = useReducedMotion();
-    if (reducedMotion) return <ProjectsStacked />;
+    const carouselFits = useCarouselFits();
+    if (reducedMotion || !carouselFits) return <ProjectsStacked />;
     return <ProjectsCarousel />;
 }
 
@@ -40,7 +54,6 @@ export function Projects() {
 
 function ProjectsCarousel() {
     const sectionRef = useRef<HTMLElement>(null);
-    const [active, setActive] = useState(0);
 
     const { scrollYProgress } = useScroll({
         target: sectionRef,
@@ -50,11 +63,6 @@ function ProjectsCarousel() {
     // 0 → first card in front, COUNT - 1 → last card in front
     const position = useTransform(scrollYProgress, [HOLD, 1 - HOLD], [0, COUNT - 1], {
         clamp: true,
-    });
-
-    useMotionValueEvent(position, "change", (v) => {
-        const next = Math.round(v);
-        if (next !== active) setActive(next);
     });
 
     const scrollToProject = (index: number) => {
@@ -73,41 +81,13 @@ function ProjectsCarousel() {
             className="relative"
             style={{ height: `${COUNT * VH_PER_PROJECT}vh` }}
         >
-            <div className="sticky top-0 flex h-dvh flex-col overflow-hidden pb-6 pt-20 md:pb-10 md:pt-24">
-                {/* Heading row */}
-                <div className="mx-auto flex w-full max-w-6xl items-end justify-between gap-6 px-4 sm:px-6">
+            <div className="sticky top-0 flex h-dvh flex-col overflow-hidden pb-6 pt-20 md:pb-8 md:pt-24">
+                <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
                     <SectionHeading index="03" label="Projects" title="Things I have built and shipped" />
-                    <p className="hidden shrink-0 font-mono text-sm tabular-nums text-foreground-secondary sm:block">
-                        <span className="text-foreground">{pad(active + 1)}</span> / {pad(COUNT)}
-                    </p>
                 </div>
 
-                {/* Project index */}
-                <div className="mx-auto mt-4 w-full max-w-6xl px-4 sm:px-6 md:mt-6">
-                    <ol className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-border [scrollbar-width:none]">
-                        {PROJECTS.map((project, i) => (
-                            <li key={project.id}>
-                                <button
-                                    type="button"
-                                    onClick={() => scrollToProject(i)}
-                                    aria-current={active === i ? "true" : undefined}
-                                    className={cn(
-                                        "-mb-px flex h-10 cursor-pointer items-center gap-2 whitespace-nowrap border-b px-3 text-sm transition-colors duration-150",
-                                        active === i
-                                            ? "border-foreground text-foreground"
-                                            : "border-transparent text-foreground-secondary hover:text-foreground"
-                                    )}
-                                >
-                                    <span className="font-mono text-xs tabular-nums">{pad(i + 1)}</span>
-                                    {project.title}
-                                </button>
-                            </li>
-                        ))}
-                    </ol>
-                </div>
-
-                {/* Stage */}
-                <div className="relative mt-4 flex-1 md:mt-8">
+                {/* Stage: each card is as tall as its content, centered in the space left */}
+                <div className="relative mt-6 min-h-0 flex-1 md:mt-8">
                     {PROJECTS.map((project, i) => (
                         <CarouselSlide
                             key={project.id}
@@ -146,17 +126,17 @@ function CarouselSlide({ project, index, position, onFocusWithin }: CarouselSlid
 
     return (
         <motion.div
-            className="absolute inset-0 flex items-stretch justify-center px-4 sm:px-6"
+            className="absolute inset-0 flex items-center justify-center px-4 sm:px-6"
             style={{ x, scale, opacity, zIndex, pointerEvents }}
             onFocusCapture={onFocusWithin}
         >
-            <ProjectCard project={project} index={index} className="h-full w-full max-w-6xl" />
+            <ProjectCard project={project} className="w-full max-w-6xl" fill />
         </motion.div>
     );
 }
 
 /* ------------------------------------------------------------------ */
-/* Reduced motion: plain vertical list                                */
+/* Phones, short screens and reduced motion: plain vertical list      */
 /* ------------------------------------------------------------------ */
 
 function ProjectsStacked() {
@@ -164,9 +144,9 @@ function ProjectsStacked() {
         <SectionWrapper id="projects">
             <SectionHeading index="03" label="Projects" title="Things I have built and shipped" />
             <div className="mt-12 space-y-6">
-                {PROJECTS.map((project, i) => (
+                {PROJECTS.map((project) => (
                     <MotionWrapper key={project.id}>
-                        <ProjectCard project={project} index={i} className="md:min-h-[520px]" />
+                        <ProjectCard project={project} />
                     </MotionWrapper>
                 ))}
             </div>
@@ -178,44 +158,56 @@ function ProjectsStacked() {
 /* Card                                                               */
 /* ------------------------------------------------------------------ */
 
-function ProjectCard({ project, index, className }: { project: Project; index: number; className?: string }) {
+/**
+ * The card is as tall as its copy, pills and links, so nothing is cut however
+ * many technologies a project lists. With `fill` (the carousel) the screenshot
+ * column stretches to that height and crops from the top; otherwise the
+ * screenshot shows whole at its own aspect ratio.
+ */
+function ProjectCard({ project, className, fill }: { project: Project; className?: string; fill?: boolean }) {
     return (
         <article
             className={cn(
-                "grid grid-rows-[auto_1fr] gap-5 overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-(--shadow-float) md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:grid-rows-1 md:gap-8 md:p-6",
+                "grid gap-5 overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-(--shadow-float) md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-8 md:p-6",
                 className
             )}
         >
-            {/* Preview first on mobile, right column on desktop */}
-            <ProjectPreview
-                project={project}
-                className="h-20 sm:h-48 md:order-2 md:h-full max-md:[@media(max-height:700px)]:hidden"
-            />
+            {/* Screenshot first on narrow screens, right column on wide ones */}
+            <ProjectPreview project={project} fill={fill} className="md:order-2" />
 
-            <div className="flex min-h-0 flex-col md:py-2 [&>*]:shrink-0">
-                <p className="flex items-center gap-2 text-sm text-foreground-secondary">
-                    <span className="font-mono tabular-nums">{pad(index + 1)}</span>
-                    <span aria-hidden>·</span>
-                    <span>{project.kind}</span>
-                </p>
+            <div className="flex flex-col md:py-2">
+                <p className="text-sm text-foreground-secondary">{project.kind}</p>
                 <h3 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-foreground md:text-[28px] md:leading-9">
                     {project.title}
                 </h3>
-                <p className="mt-3 line-clamp-3 text-[15px] leading-6 text-foreground-muted md:line-clamp-none">
+                <p
+                    className={cn(
+                        "mt-3 text-[15px] leading-6 text-foreground-muted",
+                        fill && "[@media(max-height:760px)]:line-clamp-3"
+                    )}
+                >
                     {project.summary}
                 </p>
 
                 {/* Highlights only where there is height for them */}
-                <ul className="mt-4 hidden space-y-2 text-sm leading-5 text-foreground-muted lg:[@media(min-height:860px)]:block">
-                    {project.highlights.slice(0, 3).map((item) => (
-                        <li key={item} className="flex gap-3">
-                            <span className="mt-2 h-px w-3 shrink-0 bg-foreground-tertiary" aria-hidden />
-                            {item}
-                        </li>
-                    ))}
-                </ul>
+                {fill && (
+                    <ul className="mt-4 hidden space-y-2 text-sm leading-5 text-foreground-muted lg:[@media(min-height:940px)]:block">
+                        {project.highlights.slice(0, 3).map((item) => (
+                            <li key={item} className="flex gap-3">
+                                <span className="mt-2 h-px w-3 shrink-0 bg-foreground-tertiary" aria-hidden />
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                )}
 
-                <dl className="mt-4 flex gap-6 border-t border-border pt-3 md:mt-5 md:pt-4">
+                {/* On very short screens the figures give way so pills and links stay in view */}
+                <dl
+                    className={cn(
+                        "mt-4 flex gap-6 border-t border-border pt-3 md:mt-5 md:pt-4",
+                        fill && "[@media(max-height:680px)]:hidden"
+                    )}
+                >
                     {project.figures.map((figure) => (
                         <div key={figure.label}>
                             <dt className="sr-only">{figure.label}</dt>
@@ -225,11 +217,13 @@ function ProjectCard({ project, index, className }: { project: Project; index: n
                     ))}
                 </dl>
 
-                <p className="mt-3 font-mono text-xs leading-5 text-foreground-secondary md:mt-4">
-                    {project.stack.join("  ·  ")}
-                </p>
+                <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Built with">
+                    {project.stack.map((tech) => (
+                        <TechChip key={tech} name={tech} size="sm" />
+                    ))}
+                </ul>
 
-                <div className="mt-auto flex flex-wrap gap-2 pt-4 md:pt-5">
+                <div className="mt-auto flex flex-wrap gap-2 pt-5">
                     {project.links.map((link) => (
                         <a
                             key={link.href}
@@ -254,7 +248,7 @@ function ProjectCard({ project, index, className }: { project: Project; index: n
     );
 }
 
-function ProjectPreview({ project, className }: { project: Project; className?: string }) {
+function ProjectPreview({ project, fill, className }: { project: Project; fill?: boolean; className?: string }) {
     return (
         <div
             className={cn(
@@ -266,22 +260,26 @@ function ProjectPreview({ project, className }: { project: Project; className?: 
                 <span className="size-2 rounded-full bg-foreground-tertiary/50" aria-hidden />
                 <span className="truncate font-mono text-xs text-foreground-secondary">{project.previewUrl}</span>
             </div>
-            <div className="relative flex-1">
-                {project.image ? (
+            {project.image && project.imageSize ? (
+                <div className={cn("relative", fill && "md:min-h-0 md:flex-1")}>
                     <Image
                         src={project.image}
                         alt={`${project.title} screenshot`}
-                        fill
+                        width={project.imageSize.width}
+                        height={project.imageSize.height}
                         sizes="(min-width: 768px) 600px, 100vw"
-                        className="object-cover object-top"
+                        className={cn(
+                            "block h-auto w-full",
+                            fill && "md:absolute md:inset-0 md:h-full md:object-cover md:object-top"
+                        )}
                     />
-                ) : (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-center">
-                        <span className="text-lg font-medium text-foreground-tertiary">{project.title}</span>
-                        <span className="font-mono text-xs text-foreground-tertiary">Screenshot to be added</span>
-                    </div>
-                )}
-            </div>
+                </div>
+            ) : (
+                <div className="flex aspect-[16/10] flex-col items-center justify-center gap-1 text-center">
+                    <span className="text-lg font-medium text-foreground-tertiary">{project.title}</span>
+                    <span className="font-mono text-xs text-foreground-tertiary">Screenshot to be added</span>
+                </div>
+            )}
         </div>
     );
 }

@@ -7,8 +7,8 @@ import { PERSONAL_INFO } from "@/lib/constants";
 
 const facts = [
     { label: "Location", value: PERSONAL_INFO.location },
-    { label: "Focus", value: "Python APIs and Next.js apps" },
-    { label: "Education", value: "MCA, Lovely Professional University, 2025" },
+    { label: "Focus", value: "Web, mobile and backend" },
+    { label: "Education", value: "MCA, Lovely Professional University" },
     { label: "Status", value: "Available for opportunities" },
 ];
 
@@ -17,7 +17,7 @@ export function About() {
         <SectionWrapper id="about">
             <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
                 <MotionWrapper>
-                    <SectionHeading index="01" label="About" title="Python on the server, Next.js and MERN on the client" />
+                    <SectionHeading index="01" label="About" title="Who I am and how I work" />
                 </MotionWrapper>
 
                 <MotionWrapper delay={0.05} className="space-y-5 text-[17px] leading-7 text-foreground-muted">

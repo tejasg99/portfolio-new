@@ -29,6 +29,10 @@ import {
     SiHtml5,
     SiCss3,
     SiSupabase,
+    SiFramer,
+    SiAndroidstudio,
+    SiZod,
+    SiGooglechrome,
 } from "react-icons/si";
 import { Database, GitBranch, Webhook, type LucideIcon } from "lucide-react";
 import type { IconType } from "react-icons";
@@ -70,7 +74,13 @@ const iconMap: Record<string, IconType | LucideIcon> = {
     Neon: Database,
     Postman: SiPostman,
     Linux: SiLinux,
+    "Framer Motion": SiFramer,
+    "Android Studio": SiAndroidstudio,
+    Zod: SiZod,
+    "Chrome Extensions MV3": SiGooglechrome,
 };
+
+export const hasSkillIcon = (name: string) => name in iconMap;
 
 /** Monochrome technology mark, sized and colored by its text role */
 export function SkillIcon({ name, className }: { name: string; className?: string }) {

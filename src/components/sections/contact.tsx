@@ -24,7 +24,7 @@ export function Contact() {
                     <SectionHeading
                         index="05"
                         label="Contact"
-                        title="Looking for a developer who can own the API and the app"
+                        title="Looking for a developer who can own the complete solution?"
                         description="I'm open to new roles and interesting projects. Email is the quickest way to reach me."
                     />
                     <div className="mt-8 flex flex-wrap items-center gap-3">

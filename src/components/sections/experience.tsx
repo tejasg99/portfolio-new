@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { EXPERIENCE } from "@/lib/constants";
-import { Badge } from "@/components/ui/badge";
+import { TechChip } from "@/components/ui/tech-chip";
 import { MotionWrapper } from "@/components/motion/motion-wrapper";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Building2, Calendar } from "lucide-react";
@@ -29,7 +29,7 @@ export function Experience() {
                     index="04"
                     label="Experience"
                     title="Where I've worked"
-                    description="My professional journey and the experiences that shaped my skills."
+                    description="Internships where I shipped frontend and mobile features to production."
                 />
             </MotionWrapper>
 
@@ -49,10 +49,6 @@ export function Experience() {
                         ))}
                     </div>
                 </div>
-
-                <p className="mt-16 text-center text-sm text-foreground-secondary">
-                    More experiences coming soon...
-                </p>
             </div>
         </SectionWrapper>
     );
@@ -99,11 +95,11 @@ function ExperienceItem({ experience, index }: ExperienceItemProps) {
 
                     <p className="text-[15px] leading-6 text-foreground-muted">{experience.description}</p>
 
-                    <div className="flex flex-wrap gap-2">
+                    <ul className="flex flex-wrap gap-1.5" aria-label="Technologies">
                         {experience.technologies.map((tech) => (
-                            <Badge key={tech}>{tech}</Badge>
+                            <TechChip key={tech} name={tech} size="sm" />
                         ))}
-                    </div>
+                    </ul>
                 </div>
             </div>
         </MotionWrapper>

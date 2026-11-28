@@ -15,6 +15,8 @@ export interface Project {
   stack: string[];
   /** Screenshot path in /public. Leave undefined to show the placeholder frame */
   image?: string;
+  /** Intrinsic pixel size of the screenshot, so it can show uncropped */
+  imageSize?: { width: number; height: number };
   /** Address shown in the preview frame's top bar */
   previewUrl: string;
   links: ProjectLink[];
