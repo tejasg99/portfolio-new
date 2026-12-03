@@ -5,7 +5,8 @@ import { cn } from "@/lib/utils";
 /**
  * Brand colors for each technology. A second color gives a two-tone glow
  * (Python's blue and yellow). Marks that are black or white in their own
- * branding glow in the page's foreground so they read in both themes.
+ * branding glow in the page's foreground. The glow is styled by `.chip` in
+ * globals.css and fires on hover, or on tap on touch screens.
  */
 const BRAND: Record<string, [string, string?]> = {
     Python: ["#3776AB", "#FFD43B"],
@@ -58,21 +59,16 @@ export function TechChip({ name, size = "md", className }: { name: string; size?
     return (
         <li
             style={style}
+            data-touch-hover
             className={cn(
-                "group/chip relative inline-flex cursor-default items-center gap-2 rounded-full border border-border bg-background-secondary text-foreground-muted",
+                "chip relative inline-flex cursor-default select-none items-center gap-2 rounded-full border border-border bg-background-secondary text-foreground-muted",
                 size === "md" ? "h-8 pl-2.5 pr-3 text-[13px]" : "h-7 pl-2 pr-2.5 text-xs",
                 !hasSkillIcon(name) && (size === "md" ? "pl-3" : "pl-2.5"),
-                "transition-[border-color,color,box-shadow,background-color] duration-200 ease-out",
-                "hover:border-[color-mix(in_srgb,var(--brand)_55%,transparent)] hover:bg-card hover:text-foreground",
-                "hover:shadow-[0_0_0_1px_color-mix(in_srgb,var(--brand)_35%,transparent),-8px_0_24px_-4px_color-mix(in_srgb,var(--brand)_70%,transparent),8px_0_24px_-4px_color-mix(in_srgb,var(--brand-2)_70%,transparent)]",
                 className
             )}
         >
             {hasSkillIcon(name) && (
-                <SkillIcon
-                    name={name}
-                    className="size-3.5 text-foreground-secondary transition-colors duration-200 group-hover/chip:text-[var(--brand)]"
-                />
+                <SkillIcon name={name} className="chip-icon size-3.5 text-foreground-secondary" />
             )}
             {name}
         </li>

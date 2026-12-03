@@ -2,69 +2,68 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Graphite ramp. Text roles: foreground (primary), foreground-muted (secondary),
-   foreground-secondary (muted meta). Names kept for compatibility. */
-
-/* ========== LIGHT ========== */
-:root {
-  --color-background: #fafafa;
-  --color-background-secondary: #f4f4f5;
-  --color-background-tertiary: #ececee;
-
-  --color-foreground: #171717;
-  --color-foreground-muted: #525252;
-  --color-foreground-secondary: #6b6b6b;
-  --color-foreground-tertiary: #a3a3a3;
-
-  --color-card: #ffffff;
-  --color-card-hover: #f4f4f5;
-  --color-card-border: rgba(23, 23, 23, 0.08);
-  --color-card-border-hover: rgba(23, 23, 23, 0.16);
-
-  --color-border: rgba(23, 23, 23, 0.08);
-  --color-border-subtle: rgba(23, 23, 23, 0.05);
-
-  --color-primary: #171717;
-  --color-primary-foreground: #fafafa;
-
-  --color-muted: #ececee;
-  --color-muted-darker: #e2e2e4;
-
-  --color-positive: #16a34a;
-
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.06);
+/* Hover that also fires on touch: real :hover where the device can hover,
+   and [data-hovered] (set by TouchHover on tap) everywhere else. */
+@custom-variant hov {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &[data-hovered] {
+    @slot;
+  }
 }
 
-/* ========== DARK ========== */
-.dark {
-  --color-background: #141415;
-  --color-background-secondary: #0f0f10;
-  --color-background-tertiary: #232325;
+/* ==========================================================================
+   SINGULARITY — event horizon dark system (dark mode only)
+   Cosmic obsidian surfaces, amber-gold accretion light, hairline rings.
+   Legacy token names are kept so every component keeps working.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+  --font-space-grotesk: "Space Grotesk";
 
-  --color-foreground: #ededed;
-  --color-foreground-muted: #a1a1a6;
-  --color-foreground-secondary: #85858b;
-  --color-foreground-tertiary: #5c5c61;
+  /* Surfaces: surface → container-low → container → container-high */
+  --color-background: #09080b;
+  --color-background-secondary: #111014;
+  --color-background-tertiary: #201d24;
 
-  --color-card: #19191b;
-  --color-card-hover: #1f1f21;
-  --color-card-border: rgba(237, 237, 237, 0.08);
-  --color-card-border-hover: rgba(237, 237, 237, 0.16);
+  /* Text: on-surface → on-surface-variant → outline → faint */
+  --color-foreground: #f2ece4;
+  --color-foreground-muted: #b8aea4;
+  --color-foreground-secondary: #8c8278;
+  --color-foreground-tertiary: #5a535e;
 
-  --color-border: rgba(237, 237, 237, 0.08);
-  --color-border-subtle: rgba(237, 237, 237, 0.05);
+  --color-card: #111014;
+  --color-card-hover: #17151b;
+  --color-card-border: #2f2a33;
+  --color-card-border-hover: #463e4a;
 
-  --color-primary: #ededed;
-  --color-primary-foreground: #141415;
+  --color-border: #2f2a33;
+  --color-border-subtle: #1d1a21;
 
-  --color-muted: #232325;
-  --color-muted-darker: #1c1c1e;
+  /* Accretion amber */
+  --color-primary: #ffb969;
+  --color-primary-foreground: #482900;
+  --color-primary-container: #e89b3c;
 
-  --color-positive: #4cc38a;
+  /* Champagne starlight, stellar cyan */
+  --color-secondary: #ebbe91;
+  --color-tertiary: #82cfff;
+
+  --color-muted: #201d24;
+  --color-muted-darker: #17151b;
+
+  --color-positive: #6ee7b7;
 
   --shadow-card: none;
-  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.35);
+  --shadow-float: 0 24px 60px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 185, 105, 0.03);
+
+  /* Motion (design doc) */
+  --dur-state: 120ms;
+  --dur-enter: 280ms;
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* ========== TAILWIND v4 THEME TOKENS ========== */
@@ -88,13 +87,17 @@
 
   --color-primary: var(--color-primary);
   --color-primary-foreground: var(--color-primary-foreground);
+  --color-primary-container: var(--color-primary-container);
+  --color-secondary: var(--color-secondary);
+  --color-tertiary: var(--color-tertiary);
 
   --color-muted: var(--color-muted);
   --color-muted-darker: var(--color-muted-darker);
   --color-positive: var(--color-positive);
 
-  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-sans: var(--font-ubuntu), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-ubuntu), system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, "SFMono-Regular", monospace;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -103,6 +106,10 @@
 }
 
 /* ========== BASE ========== */
+html {
+  background-color: var(--color-background);
+}
+
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
@@ -112,15 +119,328 @@ body {
   overflow-x: clip;
 }
 
+/* Faint accretion light at the edges of the void: fixed, behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(232, 155, 60, 0.07), transparent 60%),
+    radial-gradient(50rem 36rem at -10% 110%, rgba(235, 190, 145, 0.04), transparent 60%);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
 :focus-visible {
-  outline: 2px solid var(--color-foreground);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
   border-radius: 6px;
 }
 
 ::selection {
-  background-color: var(--color-foreground);
-  color: var(--color-background);
+  background-color: rgba(255, 185, 105, 0.3);
+  color: var(--color-foreground);
+}
+
+@layer components {
+  /* ==========================================================================
+     LIQUID GLASS
+     Layers, back to front: blurred + saturated backdrop, a thin tint, a
+     specular rim (brighter top-left / bottom-right, like light caught in the
+     bevel), an inner top sheen, and a highlight that follows the pointer.
+     ========================================================================== */
+  .glass {
+    --glass-tint: rgba(255, 255, 255, 0.045);
+    --glass-tint-2: rgba(255, 255, 255, 0.015);
+    --glass-rim: rgba(255, 255, 255, 0.34);
+    --glass-rim-faint: rgba(255, 255, 255, 0.04);
+    --glass-glint: rgba(255, 255, 255, 0.14);
+    --glass-blur: 18px;
+    --mx: 50%;
+    --my: 0%;
+
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(180deg, var(--glass-tint), var(--glass-tint-2));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%) brightness(1.08);
+    backdrop-filter: blur(var(--glass-blur)) saturate(180%) brightness(1.08);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+      inset 0 -1px 0 0 rgba(255, 255, 255, 0.03),
+      inset 0 0 20px -6px rgba(255, 255, 255, 0.06),
+      0 10px 30px -10px rgba(0, 0, 0, 0.6),
+      0 2px 6px -2px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Specular rim: a gradient border cut out with a mask */
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      var(--glass-rim) 0%,
+      var(--glass-rim-faint) 32%,
+      var(--glass-rim-faint) 64%,
+      color-mix(in srgb, var(--glass-rim) 60%, transparent) 100%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  /* Pointer glint + top sheen */
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background:
+      radial-gradient(120px circle at var(--mx) var(--my), var(--glass-glint), transparent 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 45%);
+    opacity: 0.7;
+    transition: opacity var(--dur-enter) var(--ease-enter);
+    pointer-events: none;
+  }
+
+  /* Amber-tinted glass for primary CTAs: lit accretion light through glass */
+  .glass-amber {
+    --glass-tint: rgba(255, 196, 128, 0.92);
+    --glass-tint-2: rgba(232, 155, 60, 0.86);
+    --glass-rim: rgba(255, 240, 220, 0.9);
+    --glass-rim-faint: rgba(255, 220, 180, 0.15);
+    --glass-glint: rgba(255, 248, 235, 0.45);
+    color: var(--color-primary-foreground);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 250, 240, 0.6),
+      inset 0 -2px 6px -2px rgba(120, 60, 0, 0.35),
+      0 10px 30px -10px rgba(232, 155, 60, 0.55),
+      0 0 0 1px rgba(232, 155, 60, 0.25),
+      0 2px 6px -2px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Interactive glass: gel-like press, brighter glint on hover/tap */
+  .glass-btn {
+    transition:
+      transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      background-color var(--dur-state) ease-out,
+      color var(--dur-state) ease-out;
+  }
+
+  .glass-btn:active {
+    transform: scale(0.96);
+  }
+
+  @media (hover: hover) {
+    .glass-btn:hover::after {
+      opacity: 1;
+    }
+    .glass-btn:not(.glass-amber):hover {
+      --glass-tint: rgba(255, 255, 255, 0.08);
+    }
+  }
+
+  .glass-btn[data-hovered]::after {
+    opacity: 1;
+  }
+
+  /* Fallback when backdrop-filter is unavailable */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass:not(.glass-amber) {
+      background: rgba(23, 21, 27, 0.92);
+    }
+  }
+
+}
+
+/* ==========================================================================
+   TECH CHIPS — brand glow on hover (desktop) or tap (touch)
+   ========================================================================== */
+.chip {
+  transition:
+    border-color 200ms ease-out,
+    color 200ms ease-out,
+    box-shadow 200ms ease-out,
+    background-color 200ms ease-out;
+}
+
+.chip .chip-icon {
+  transition: color 200ms ease-out;
+}
+
+@media (hover: hover) {
+  .chip:hover {
+    border-color: color-mix(in srgb, var(--brand) 55%, transparent);
+    background-color: var(--color-card-hover);
+    color: var(--color-foreground);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--brand) 35%, transparent),
+      -8px 0 24px -4px color-mix(in srgb, var(--brand) 70%, transparent),
+      8px 0 24px -4px color-mix(in srgb, var(--brand-2) 70%, transparent);
+  }
+  .chip:hover .chip-icon {
+    color: var(--brand);
+  }
+}
+
+.chip[data-hovered] {
+  border-color: color-mix(in srgb, var(--brand) 55%, transparent);
+  background-color: var(--color-card-hover);
+  color: var(--color-foreground);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--brand) 35%, transparent),
+    -8px 0 24px -4px color-mix(in srgb, var(--brand) 70%, transparent),
+    8px 0 24px -4px color-mix(in srgb, var(--brand-2) 70%, transparent);
+}
+
+.chip[data-hovered] .chip-icon {
+  color: var(--brand);
+}
+
+/* ==========================================================================
+   HERO — portrait inside the event horizon
+   ========================================================================== */
+.horizon {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+}
+
+/* Accretion disk: a flattened glowing ring crossing behind the horizon */
+.horizon-disk {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    transparent 58%,
+    rgba(232, 155, 60, 0.0) 60%,
+    rgba(255, 185, 105, 0.55) 66%,
+    rgba(255, 221, 187, 0.35) 70%,
+    rgba(232, 155, 60, 0.12) 80%,
+    transparent 100%
+  );
+  transform: translate(-50%, -50%) rotate(-8deg) scaleY(0.16);
+  filter: blur(2px);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* Soft halo of lensed light around the photon ring */
+.horizon-halo {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 185, 105, 0.22),
+    rgba(232, 155, 60, 0.08) 55%,
+    transparent 75%
+  );
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+/* Photon ring: a rotating amber conic gradient, masked to a thin band */
+.horizon-ring {
+  position: absolute;
+  inset: -3.5%;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(
+    from 200deg,
+    rgba(255, 185, 105, 0.05),
+    #ffb969 18%,
+    #ffddbb 26%,
+    #e89b3c 36%,
+    rgba(232, 155, 60, 0.12) 52%,
+    rgba(235, 190, 145, 0.35) 72%,
+    #ffb969 88%,
+    rgba(255, 185, 105, 0.05)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: drop-shadow(0 0 10px rgba(255, 185, 105, 0.55));
+  animation: horizon-spin 28s linear infinite;
+  pointer-events: none;
+}
+
+/* Fine outer hairline orbit */
+.horizon-orbit {
+  position: absolute;
+  inset: -11%;
+  border-radius: 50%;
+  border: 1px solid rgba(235, 190, 145, 0.12);
+  pointer-events: none;
+  animation: horizon-spin 60s linear infinite reverse;
+}
+
+.horizon-orbit::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ebbe91;
+  box-shadow: 0 0 10px 2px rgba(235, 190, 145, 0.6);
+}
+
+/* The event horizon itself: obsidian disk holding the portrait */
+.horizon-core {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 185, 105, 0.16), transparent 55%),
+    radial-gradient(circle at 50% 50%, #17151b, #09080b 72%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 221, 187, 0.12),
+    inset 0 -30px 60px -20px rgba(0, 0, 0, 0.9);
+}
+
+.horizon-core img {
+  position: absolute;
+  /* Face of the cutout sits ~35% across: shift so it lands on the center line */
+  left: 50%;
+  top: 7%;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  transform: translateX(-35%);
+}
+
+/* Darken the bottom edge so the jacket melts into the horizon */
+.horizon-core::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 40%, transparent 58%, rgba(9, 8, 11, 0.55) 74%, rgba(9, 8, 11, 0.9));
+  pointer-events: none;
+}
+
+@keyframes horizon-spin {
+  to {
+    rotate: 360deg;
+  }
 }
 
 /* Lenis */

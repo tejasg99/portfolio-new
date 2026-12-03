@@ -38,7 +38,7 @@ export function Experience() {
                     {/* Timeline line */}
                     <div className="absolute left-4 top-0 h-full w-px bg-border md:left-1/2 md:-translate-x-px">
                         <motion.div
-                            className="h-full w-full origin-top bg-foreground-tertiary"
+                            className="h-full w-full origin-top bg-gradient-to-b from-primary via-primary-container to-secondary/40 shadow-[0_0_8px_rgba(255,185,105,0.5)]"
                             style={{ scaleY: reducedMotion ? 1 : lineScale }}
                         />
                     </div>
@@ -66,27 +66,27 @@ function ExperienceItem({ experience, index }: ExperienceItemProps) {
         <MotionWrapper className="relative grid gap-6 md:grid-cols-2 md:gap-12">
             {/* Timeline dot */}
             <div className="absolute left-4 top-1 z-10 -translate-x-1/2 md:left-1/2">
-                <div className="size-3 rounded-full border border-foreground-tertiary bg-background" />
+                <div className="size-3 rounded-full border border-primary bg-background shadow-[0_0_10px_1px_rgba(255,185,105,0.45)]" />
             </div>
 
             {/* Date - desktop */}
             <div className={`hidden md:block ${!isEven ? "md:order-2 md:pl-12 md:text-left" : "text-right md:pr-12"}`}>
-                <span className="inline-flex items-center gap-2 text-sm text-foreground-muted">
-                    <Calendar className="size-4 text-foreground-secondary" aria-hidden />
+                <span className="inline-flex items-center gap-2 font-mono text-xs text-secondary">
+                    <Calendar className="size-4 text-secondary/70" aria-hidden />
                     {experience.period}
                 </span>
             </div>
 
             {/* Content */}
             <div className={`pl-12 md:pl-0 ${!isEven ? "md:pr-12" : "md:pl-12"}`}>
-                <span className="mb-3 inline-flex items-center gap-2 text-sm text-foreground-muted md:hidden">
-                    <Calendar className="size-4 text-foreground-secondary" aria-hidden />
+                <span className="mb-3 inline-flex items-center gap-2 font-mono text-xs text-secondary md:hidden">
+                    <Calendar className="size-4 text-secondary/70" aria-hidden />
                     {experience.period}
                 </span>
 
-                <div className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-(--shadow-card) transition-colors duration-150 hover:border-card-border-hover">
+                <div data-touch-hover className="space-y-4 rounded-2xl border border-border bg-card p-5 transition-colors duration-[120ms] hov:border-card-border-hover sm:p-6">
                     <div>
-                        <h3 className="text-lg font-medium text-foreground">{experience.title}</h3>
+                        <h3 className="font-display text-lg font-semibold tracking-[-0.2px] text-foreground">{experience.title}</h3>
                         <p className="mt-1 flex items-center gap-2 text-sm text-foreground-muted">
                             <Building2 className="size-4 text-foreground-secondary" aria-hidden />
                             {experience.company}

@@ -11,9 +11,9 @@ export function SectionWrapper({ id, children, className }: SectionWrapperProps)
   return (
     <section
       id={id}
-      className={cn("relative w-full scroll-mt-16 px-4 py-24 sm:px-6 md:py-32", className)}
+      className={cn("relative w-full scroll-mt-20 px-5 py-20 sm:px-6 md:py-24", className)}
     >
-      <div className="mx-auto max-w-6xl">{children}</div>
+      <div className="mx-auto max-w-[1160px]">{children}</div>
     </section>
   );
 }

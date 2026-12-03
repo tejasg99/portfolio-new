@@ -82,17 +82,18 @@ export function Skills() {
                     return (
                         <MotionWrapper
                             key={tile.group}
+                            data-touch-hover
                             delay={i * 0.06}
                             className={cn(
-                                "flex flex-col overflow-hidden rounded-2xl border border-border bg-card",
+                                "flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-[120ms] hov:border-card-border-hover",
                                 tile.layout === "side" && "lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start",
                                 tile.className
                             )}
                         >
                             <div className={cn("p-6 pb-5", tile.layout === "side" && "lg:pb-6")}>
-                                <h3 className="text-sm text-foreground-secondary">{name}</h3>
+                                <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-secondary">{name}</h3>
                                 <p className="mt-3 text-lg leading-snug tracking-[-0.01em] text-foreground-muted text-pretty">
-                                    <span className="font-medium text-foreground">{tile.lead}</span> {tile.rest}
+                                    <span className="font-display font-semibold text-foreground">{tile.lead}</span> {tile.rest}
                                 </p>
                                 <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${name} technologies`}>
                                     {items.map((item) => (

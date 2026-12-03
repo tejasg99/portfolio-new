@@ -20,7 +20,7 @@ export function About() {
                     <SectionHeading index="01" label="About" title="Who I am and how I work" />
                 </MotionWrapper>
 
-                <MotionWrapper delay={0.05} className="space-y-5 text-[17px] leading-7 text-foreground-muted">
+                <MotionWrapper delay={0.05} className="space-y-5 text-base leading-[26px] text-foreground-muted md:text-[17px] md:leading-7">
                     <p>
                         I&apos;m a full stack developer. On the server I build REST APIs with Python, FastAPI,
                         SQLAlchemy and PostgreSQL, with JWT auth, schema migrations, LLM integration and test
@@ -40,7 +40,7 @@ export function About() {
                     <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border pt-0 sm:grid-cols-2">
                         {facts.map((fact) => (
                             <div key={fact.label} className="bg-card px-4 py-3">
-                                <dt className="text-xs text-foreground-secondary">{fact.label}</dt>
+                                <dt className="font-mono text-[11px] uppercase tracking-[0.08em] text-foreground-secondary">{fact.label}</dt>
                                 <dd className="mt-1 text-sm text-foreground">{fact.value}</dd>
                             </div>
                         ))}

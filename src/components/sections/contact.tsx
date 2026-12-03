@@ -36,7 +36,8 @@ export function Contact() {
                         </Button>
                         <a
                             href={`mailto:${PERSONAL_INFO.email}`}
-                            className="px-2 font-mono text-sm text-foreground-muted underline decoration-foreground-tertiary underline-offset-4 transition-colors duration-150 hover:text-foreground hover:decoration-foreground"
+                            data-touch-hover
+                            className="break-all px-2 font-mono text-sm text-foreground-muted underline decoration-primary/40 underline-offset-4 transition-colors duration-[120ms] hov:text-foreground hov:decoration-primary"
                         >
                             {PERSONAL_INFO.email}
                         </a>
@@ -51,13 +52,14 @@ export function Contact() {
                                     href={link.href}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="group flex h-14 items-center justify-between text-foreground-muted transition-colors duration-150 hover:text-foreground"
+                                    data-touch-hover
+                                    className="group flex h-14 items-center justify-between text-foreground-muted transition-colors duration-[120ms] hov:text-foreground"
                                 >
                                     <span className="flex items-center gap-3 text-[15px]">
-                                        <link.icon className="size-4 text-foreground-secondary transition-colors duration-150 group-hover:text-foreground" aria-hidden />
+                                        <link.icon className="size-4 text-foreground-secondary transition-colors duration-[120ms] group-hover:text-primary group-data-[hovered]:text-primary" aria-hidden />
                                         {link.label}
                                     </span>
-                                    <ArrowUpRight className="size-4 text-foreground-secondary transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                                    <ArrowUpRight className="size-4 text-foreground-secondary transition-[transform,color] duration-[120ms] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary group-data-[hovered]:-translate-y-0.5 group-data-[hovered]:translate-x-0.5 group-data-[hovered]:text-primary" aria-hidden />
                                 </a>
                             </li>
                         ))}
@@ -72,7 +74,7 @@ export function Contact() {
                 <button
                     type="button"
                     onClick={() => document.getElementById("hero")?.scrollIntoView({ behavior: "smooth" })}
-                    className="flex cursor-pointer items-center gap-2 transition-colors duration-150 hover:text-foreground"
+                    className="flex cursor-pointer items-center gap-2 transition-colors duration-[120ms] hover:text-foreground"
                 >
                     Back to top
                     <ArrowUp className="size-4" aria-hidden />

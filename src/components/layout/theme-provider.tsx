@@ -7,14 +7,10 @@ interface ThemeProviderProps {
     children: ReactNode;
 }
 
+/** The site is dark only. Kept as a provider so the stageshow scenes can read the resolved theme. */
 export function ThemeProvider({ children }: ThemeProviderProps) {
     return (
-        <NextThemesProvider
-            attribute="class"
-            defaultTheme="dark"
-            enableSystem
-            disableTransitionOnChange
-        >
+        <NextThemesProvider attribute="class" forcedTheme="dark" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
             {children}
         </NextThemesProvider>
     );

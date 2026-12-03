@@ -1,27 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Space_Mono, Ubuntu } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/layout/smooth-scroll-provider";
 import { Navbar } from "@/components/layout/navbar";
 import { ThemeProvider } from "@/components/layout/theme-provider";
+import { TouchHover } from "@/components/layout/touch-hover";
 
-const geistSans = Geist({
+// Space Grotesk is linked from Google Fonts in <head> (see below): next/font
+// under Turbopack can't resolve its kit-style font URLs. --font-space-grotesk
+// is set in globals.css.
+const ubuntu = Ubuntu({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-geist-sans",
+  weight: ["400", "500", "700"],
+  variable: "--font-ubuntu",
 });
 
-const geistMono = Geist_Mono({
+const spaceMono = Space_Mono({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-geist-mono",
+  weight: ["400", "700"],
+  variable: "--font-space-mono",
 });
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
-    { media: "(prefers-color-scheme: dark)", color: "#141415" },
-  ],
+  themeColor: "#09080b",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -60,10 +64,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`dark ${ubuntu.variable} ${spaceMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap"
+        />
+      </head>
       <body className="min-h-screen bg-background text-foreground antialiased">
         <ThemeProvider>
           <SmoothScrollProvider>
+            <TouchHover />
             <Navbar />
             <main>{children}</main>
           </SmoothScrollProvider>

@@ -82,7 +82,7 @@ function ProjectsCarousel() {
             style={{ height: `${COUNT * VH_PER_PROJECT}vh` }}
         >
             <div className="sticky top-0 flex h-dvh flex-col overflow-hidden pb-6 pt-20 md:pb-8 md:pt-24">
-                <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+                <div className="mx-auto w-full max-w-[1160px] px-5 sm:px-6">
                     <SectionHeading index="03" label="Projects" title="Things I have built and shipped" />
                 </div>
 
@@ -126,11 +126,11 @@ function CarouselSlide({ project, index, position, onFocusWithin }: CarouselSlid
 
     return (
         <motion.div
-            className="absolute inset-0 flex items-center justify-center px-4 sm:px-6"
+            className="absolute inset-0 flex items-center justify-center px-5 sm:px-6"
             style={{ x, scale, opacity, zIndex, pointerEvents }}
             onFocusCapture={onFocusWithin}
         >
-            <ProjectCard project={project} className="w-full max-w-6xl" fill />
+            <ProjectCard project={project} className="w-full max-w-[1160px]" fill />
         </motion.div>
     );
 }
@@ -168,7 +168,7 @@ function ProjectCard({ project, className, fill }: { project: Project; className
     return (
         <article
             className={cn(
-                "grid gap-5 overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-(--shadow-float) md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-8 md:p-6",
+                "grid gap-5 overflow-hidden rounded-2xl border border-border bg-card bg-[radial-gradient(80%_60%_at_100%_0%,rgba(232,155,60,0.09),transparent_70%)] p-4 shadow-(--shadow-float) md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-8 md:p-6",
                 className
             )}
         >
@@ -176,8 +176,8 @@ function ProjectCard({ project, className, fill }: { project: Project; className
             <ProjectPreview project={project} fill={fill} className="md:order-2" />
 
             <div className="flex flex-col md:py-2">
-                <p className="text-sm text-foreground-secondary">{project.kind}</p>
-                <h3 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-foreground md:text-[28px] md:leading-9">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-secondary">{project.kind}</p>
+                <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.3px] text-foreground md:text-[28px] md:leading-9">
                     {project.title}
                 </h3>
                 <p
@@ -194,7 +194,7 @@ function ProjectCard({ project, className, fill }: { project: Project; className
                     <ul className="mt-4 hidden space-y-2 text-sm leading-5 text-foreground-muted lg:[@media(min-height:940px)]:block">
                         {project.highlights.slice(0, 3).map((item) => (
                             <li key={item} className="flex gap-3">
-                                <span className="mt-2 h-px w-3 shrink-0 bg-foreground-tertiary" aria-hidden />
+                                <span className="mt-2 h-px w-3 shrink-0 bg-primary/60" aria-hidden />
                                 {item}
                             </li>
                         ))}
@@ -211,7 +211,7 @@ function ProjectCard({ project, className, fill }: { project: Project; className
                     {project.figures.map((figure) => (
                         <div key={figure.label}>
                             <dt className="sr-only">{figure.label}</dt>
-                            <dd className="font-mono text-lg tabular-nums text-foreground">{figure.value}</dd>
+                            <dd className="font-mono text-lg tabular-nums text-primary">{figure.value}</dd>
                             <dd className="text-xs text-foreground-secondary">{figure.label}</dd>
                         </div>
                     ))}
@@ -230,11 +230,10 @@ function ProjectCard({ project, className, fill }: { project: Project; className
                             href={link.href}
                             target="_blank"
                             rel="noopener noreferrer"
+                            data-touch-hover
                             className={cn(
-                                "inline-flex h-9 items-center gap-2 rounded-[10px] px-3 text-sm font-medium transition-[background-color,border-color,color] duration-150",
-                                link.primary
-                                    ? "bg-primary text-primary-foreground hover:bg-primary/88"
-                                    : "border border-border text-foreground hover:bg-card-hover"
+                                "glass glass-btn inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium",
+                                link.primary ? "glass-amber" : "text-foreground"
                             )}
                         >
                             {link.github ? <FiGithub className="size-4" aria-hidden /> : null}
@@ -257,7 +256,7 @@ function ProjectPreview({ project, fill, className }: { project: Project; fill?:
             )}
         >
             <div className="flex h-8 shrink-0 items-center gap-2 border-b border-border px-3">
-                <span className="size-2 rounded-full bg-foreground-tertiary/50" aria-hidden />
+                <span className="size-2 rounded-full bg-primary/70 shadow-[0_0_6px_rgba(255,185,105,0.6)]" aria-hidden />
                 <span className="truncate font-mono text-xs text-foreground-secondary">{project.previewUrl}</span>
             </div>
             {project.image && project.imageSize ? (
