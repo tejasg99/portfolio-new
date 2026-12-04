@@ -13,6 +13,7 @@ import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { MotionWrapper } from "@/components/motion/motion-wrapper";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { cn } from "@/lib/utils";
+import { CardBody, CardContainer, CardItem, useCanTilt } from "@/components/ui/3d-card";
 
 const COUNT = PROJECTS.length;
 /** Share of the section's scroll spent holding the first and last card still */
@@ -163,93 +164,102 @@ function ProjectsStacked() {
  * many technologies a project lists. With `fill` (the carousel) the screenshot
  * column stretches to that height and crops from the top; otherwise the
  * screenshot shows whole at its own aspect ratio.
+ *
+ * On desktop (real hover, wide screen, motion allowed) the card tilts toward
+ * the pointer and the screenshot and copy lift off it slightly (3D card).
  */
 function ProjectCard({ project, className, fill }: { project: Project; className?: string; fill?: boolean }) {
+    // `overflow: hidden` would flatten the 3D layers, so it only applies when the tilt is off
+    const tilt = useCanTilt();
     return (
-        <article
-            className={cn(
-                "grid gap-5 overflow-hidden rounded-2xl border border-border bg-card bg-[radial-gradient(80%_60%_at_100%_0%,rgba(232,155,60,0.09),transparent_70%)] p-4 shadow-(--shadow-float) md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-8 md:p-6",
-                className
-            )}
-        >
-            {/* Screenshot first on narrow screens, right column on wide ones */}
-            <ProjectPreview project={project} fill={fill} className="md:order-2" />
+        <CardContainer containerClassName={className}>
+            <CardBody
+                as="article"
+                className={cn(
+                    "grid gap-5 rounded-2xl border border-border bg-card bg-[radial-gradient(80%_60%_at_100%_0%,rgba(232,155,60,0.09),transparent_70%)] p-4 shadow-(--shadow-float) md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-8 md:p-6",
+                    !tilt && "overflow-hidden"
+                )}
+            >
+                {/* Screenshot first on narrow screens, right column on wide ones */}
+                <ProjectPreview project={project} fill={fill} className="md:order-2" />
 
-            <div className="flex flex-col md:py-2">
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-secondary">{project.kind}</p>
-                <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.3px] text-foreground md:text-[28px] md:leading-9">
-                    {project.title}
-                </h3>
-                <p
-                    className={cn(
-                        "mt-3 text-[15px] leading-6 text-foreground-muted",
-                        fill && "[@media(max-height:760px)]:line-clamp-3"
+                <CardItem translateZ={24} className="flex flex-col md:py-2">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-secondary">{project.kind}</p>
+                    <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.3px] text-foreground md:text-[28px] md:leading-9">
+                        {project.title}
+                    </h3>
+                    <p
+                        className={cn(
+                            "mt-3 text-[15px] leading-6 text-foreground-muted",
+                            fill && "[@media(max-height:760px)]:line-clamp-3"
+                        )}
+                    >
+                        {project.summary}
+                    </p>
+
+                    {/* Highlights only where there is height for them */}
+                    {fill && (
+                        <ul className="mt-4 hidden space-y-2 text-sm leading-5 text-foreground-muted lg:[@media(min-height:940px)]:block">
+                            {project.highlights.slice(0, 3).map((item) => (
+                                <li key={item} className="flex gap-3">
+                                    <span className="mt-2 h-px w-3 shrink-0 bg-primary/60" aria-hidden />
+                                    {item}
+                                </li>
+                            ))}
+                        </ul>
                     )}
-                >
-                    {project.summary}
-                </p>
 
-                {/* Highlights only where there is height for them */}
-                {fill && (
-                    <ul className="mt-4 hidden space-y-2 text-sm leading-5 text-foreground-muted lg:[@media(min-height:940px)]:block">
-                        {project.highlights.slice(0, 3).map((item) => (
-                            <li key={item} className="flex gap-3">
-                                <span className="mt-2 h-px w-3 shrink-0 bg-primary/60" aria-hidden />
-                                {item}
-                            </li>
+                    {/* On very short screens the figures give way so pills and links stay in view */}
+                    <dl
+                        className={cn(
+                            "mt-4 flex gap-6 border-t border-border pt-3 md:mt-5 md:pt-4",
+                            fill && "[@media(max-height:680px)]:hidden"
+                        )}
+                    >
+                        {project.figures.map((figure) => (
+                            <div key={figure.label}>
+                                <dt className="sr-only">{figure.label}</dt>
+                                <dd className="font-mono text-lg tabular-nums text-primary">{figure.value}</dd>
+                                <dd className="text-xs text-foreground-secondary">{figure.label}</dd>
+                            </div>
+                        ))}
+                    </dl>
+
+                    <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Built with">
+                        {project.stack.map((tech) => (
+                            <TechChip key={tech} name={tech} size="sm" />
                         ))}
                     </ul>
-                )}
 
-                {/* On very short screens the figures give way so pills and links stay in view */}
-                <dl
-                    className={cn(
-                        "mt-4 flex gap-6 border-t border-border pt-3 md:mt-5 md:pt-4",
-                        fill && "[@media(max-height:680px)]:hidden"
-                    )}
-                >
-                    {project.figures.map((figure) => (
-                        <div key={figure.label}>
-                            <dt className="sr-only">{figure.label}</dt>
-                            <dd className="font-mono text-lg tabular-nums text-primary">{figure.value}</dd>
-                            <dd className="text-xs text-foreground-secondary">{figure.label}</dd>
-                        </div>
-                    ))}
-                </dl>
-
-                <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Built with">
-                    {project.stack.map((tech) => (
-                        <TechChip key={tech} name={tech} size="sm" />
-                    ))}
-                </ul>
-
-                <div className="mt-auto flex flex-wrap gap-2 pt-5">
-                    {project.links.map((link) => (
-                        <a
-                            key={link.href}
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            data-touch-hover
-                            className={cn(
-                                "glass glass-btn inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium",
-                                link.primary ? "glass-amber" : "text-foreground"
-                            )}
-                        >
-                            {link.github ? <FiGithub className="size-4" aria-hidden /> : null}
-                            {link.label}
-                            {!link.github ? <ArrowUpRight className="size-4" aria-hidden /> : null}
-                        </a>
-                    ))}
-                </div>
-            </div>
-        </article>
+                    <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                        {project.links.map((link) => (
+                            <a
+                                key={link.href}
+                                href={link.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                data-touch-hover
+                                className={cn(
+                                    "glass glass-btn inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium",
+                                    link.primary ? "glass-amber" : "text-foreground"
+                                )}
+                            >
+                                {link.github ? <FiGithub className="size-4" aria-hidden /> : null}
+                                {link.label}
+                                {!link.github ? <ArrowUpRight className="size-4" aria-hidden /> : null}
+                            </a>
+                        ))}
+                    </div>
+                </CardItem>
+            </CardBody>
+        </CardContainer>
     );
 }
 
 function ProjectPreview({ project, fill, className }: { project: Project; fill?: boolean; className?: string }) {
     return (
-        <div
+        <CardItem
+            translateZ={40}
             className={cn(
                 "flex min-h-0 flex-col overflow-hidden rounded-[10px] border border-border bg-background-secondary",
                 className
@@ -279,6 +289,6 @@ function ProjectPreview({ project, fill, className }: { project: Project; fill?:
                     <span className="font-mono text-xs text-foreground-tertiary">Screenshot to be added</span>
                 </div>
             )}
-        </div>
+        </CardItem>
     );
 }
