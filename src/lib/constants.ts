@@ -75,6 +75,29 @@ export const PROJECTS: Project[] = [
     },
     {
         id: 2,
+        title: "Chat2vent",
+        kind: "Real-time chat app",
+        summary:
+            "Direct messages and group chats that update live, with replies, reactions, photos, typing indicators, read receipts and online presence. You can also be matched with another online user for a new conversation.",
+        highlights: [
+            "Socket.io messaging with optimistic sends, retries that never duplicate a message and catch-up on reconnect",
+            "Per-device sessions with rotating refresh tokens, reuse detection and Google sign-in",
+            "Redis pub/sub adapter, so live events reach users across server instances",
+            "Vitest suites with coverage gates and Playwright journeys, run in GitHub Actions",
+        ],
+        figures: [
+            { value: "40+", label: "endpoints" },
+            { value: "370+", label: "tests" },
+            { value: "50", label: "people per group" },
+        ],
+        stack: ["Next.js", "TypeScript", "Express", "Socket.io", "MongoDB", "Redis", "TanStack Query", "Tailwind CSS", "Docker"],
+        image: "/chat2vent-ss.png",
+        imageSize: { width: 2880, height: 2142 },
+        previewUrl: "github.com/tejasg99/chat-app",
+        links: [{ label: "Source", href: "https://github.com/tejasg99/chat-app", github: true, primary: true }],
+    },
+    {
+        id: 3,
         title: "OneLink",
         kind: "Link and content sharing",
         summary:
@@ -98,7 +121,7 @@ export const PROJECTS: Project[] = [
         ],
     },
     {
-        id: 3,
+        id: 4,
         title: "Telegram Media Downloader",
         kind: "Chrome extension",
         summary:

@@ -27,6 +27,7 @@ const BRAND: Record<string, [string, string?]> = {
     MongoDB: ["#47A248"],
     Prisma: ["#5A67D8"],
     Mongoose: ["#B12A2A"],
+    Redis: ["#FF4438"],
     Supabase: ["#3ECF8E"],
     React: ["#61DAFB"],
     "React Native": ["#61DAFB"],
